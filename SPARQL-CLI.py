@@ -4,12 +4,23 @@ import argparse
 from pathlib import Path
 from rdflib import Graph, URIRef
 
+EXCLUDED_TTL_FILES = {
+    "_RDFStudioGlobalSubjects.ttl",
+}
+
+def get_ontology_files(folder: Path):
+    return [
+        file
+        for file in sorted(folder.rglob("*.ttl"))
+        if file.name not in EXCLUDED_TTL_FILES
+    ]
+
 def load_ontology(folder: Path) -> Graph:
     """Load all Turtle files found recursively in the ontology folder."""
 
     graph = Graph()
 
-    ttl_files = sorted(folder.rglob("*.ttl"))
+    ttl_files = get_ontology_files(folder);
 
     if not ttl_files:
         print(f"Warning: no .ttl files found in {folder}")
@@ -128,9 +139,7 @@ def check_duplicate_triples(folder: Path) -> int:
     warnings = 0
     seen = {}
 
-    ttl_files = sorted(folder.rglob("*.ttl"))
-
-    for file in ttl_files:
+    for file in get_ontology_files(folder):
         temp_graph = Graph()
 
         try:
