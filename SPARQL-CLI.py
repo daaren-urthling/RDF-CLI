@@ -94,7 +94,7 @@ from pathlib import Path
 from rdflib import Graph, RDF, OWL
 
 
-def checkOntology(folder: Path, graph: Graph):
+def check_ontology(folder: Path, graph: Graph):
     """Run ontology consistency checks."""
 
     print()
@@ -104,8 +104,8 @@ def checkOntology(folder: Path, graph: Graph):
     errors = 0
     warnings = 0
 
-    warnings += checkDuplicateTriples(folder)
-    errors += checkDisjointTypes(graph)
+    warnings += check_duplicate_triples(folder)
+    errors += check_disjoint_types(graph)
 
     print("-" * 60)
 
@@ -120,7 +120,7 @@ def checkOntology(folder: Path, graph: Graph):
     print()
 
 
-def checkDuplicateTriples(folder: Path) -> int:
+def check_duplicate_triples(folder: Path) -> int:
     """Check for triples defined in more than one TTL file."""
 
     print("Checking duplicate triples...")
@@ -165,7 +165,7 @@ def checkDuplicateTriples(folder: Path) -> int:
     return warnings
 
 
-def checkDisjointTypes(graph: Graph) -> int:
+def check_disjoint_types(graph: Graph) -> int:
     """Check resources having types declared as owl:disjointWith."""
 
     print("Checking disjoint types...")
@@ -316,7 +316,7 @@ def main():
                 continue
 
             if command == "/check":
-                checkOntology(args.folder, graph)
+                check_ontology(args.folder, graph)
                 continue
 
             if command == "/reload":
