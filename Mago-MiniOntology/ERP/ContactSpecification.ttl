@@ -1,0 +1,36 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix contactspecification:  <https://www.microarea.it/ontology/contactspecification#> .
+
+<https://www.microarea.it/ontology/contactspecification>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+contactspecification:ContactSpecification a mago:Document ;
+    mago:namespace "ERP.Contacts.Documents.ContactSpecification" ;
+    mago:description "Contact Specification" ;
+    mago:hasDBT
+        contactspecification:ContactSpecification_DBTContactSpecification .
+
+contactspecification:ContactSpecification_DBTContactSpecification a mago:DBTMaster ;
+    mago:namespace "ERP.Contacts.Documents.ContactSpecification" ;
+    mago:hasField
+       contactspecification:ContactSpecification_ContactSpecification ,
+       contactspecification:ContactSpecification_Description .
+
+contactspecification:ContactSpecification_ContactSpecification a mago:Field ;
+    mago:columnName "ContactSpecification" ;
+    mago:description "Code of the contact specification" .
+
+contactspecification:ContactSpecification_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "Description of the contact specification" .
+

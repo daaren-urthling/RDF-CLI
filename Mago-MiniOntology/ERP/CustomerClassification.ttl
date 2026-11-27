@@ -1,0 +1,36 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix customerclassification:  <https://www.microarea.it/ontology/customerclassification#> .
+
+<https://www.microarea.it/ontology/customerclassification>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+customerclassification:CustomerClassification a mago:Document ;
+    mago:namespace "ERP.CustomersSuppliers.Documents.CustomerClassification" ;
+    mago:description "Customer Classification" ;
+    mago:hasDBT
+        customerclassification:CustomerClassification_DBTCustomerClassification .
+
+customerclassification:CustomerClassification_DBTCustomerClassification a mago:DBTMaster ;
+    mago:namespace "ERP.CustomersSuppliers.Documents.CustomerClassification.CustomerClassification" ;
+    mago:hasField
+       customerclassification:CustomerClassification_CustomerClassification ,
+       customerclassification:CustomerClassification_Description .
+
+customerclassification:CustomerClassification_CustomerClassification a mago:Field ;
+    mago:columnName "CustomerClassification" ;
+    mago:description "Code of the Customer classification" .
+
+customerclassification:CustomerClassification_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "Description of the Customer classification" .
+

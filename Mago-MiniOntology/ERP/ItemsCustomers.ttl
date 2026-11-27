@@ -1,0 +1,123 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+@prefix customers:  <https://www.microarea.it/ontology/customers#> .
+@prefix items:  <https://www.microarea.it/ontology/items#> .
+@prefix currencies:  <https://www.microarea.it/ontology/currencies#> .
+
+@prefix itemscustomers:  <https://www.microarea.it/ontology/itemscustomers#> .
+
+<https://www.microarea.it/ontology/itemscustomers>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+itemscustomers:ItemsCustomers a mago:Document ;
+    mago:namespace "ERP.Items.Documents.ItemsCustomers" ;
+    mago:description "Customers by Item" ;
+    mago:hasDBT
+        itemscustomers:ItemsCustomers_ItemCustomers .
+
+itemscustomers:ItemsCustomers_ItemCustomers a mago:DBTMaster ;
+    mago:namespace "ERP.Items.Documents.ItemsCustomers.ItemCustomers" ;
+    mago:hasField
+       itemscustomers:ItemCustomers_Item ,
+       itemscustomers:ItemCustomers_Customer ,
+       itemscustomers:ItemCustomers_CustomerCode ,
+       itemscustomers:ItemCustomers_CustomerDescription ,
+       itemscustomers:ItemCustomers_StandardPrice ,
+       itemscustomers:ItemCustomers_DiscountFormula ,
+       itemscustomers:ItemCustomers_LastDiscountFormula ,
+       itemscustomers:ItemCustomers_LastPrice ,
+       itemscustomers:ItemCustomers_LastPriceCurrency ,
+       itemscustomers:ItemCustomers_LastPriceUoM ,
+       itemscustomers:ItemCustomers_MinOrderQty ,
+       itemscustomers:ItemCustomers_LastSaleDocNo ,
+       itemscustomers:ItemCustomers_LastSaleDocDate ,
+       itemscustomers:ItemCustomers_LastSaleQty ,
+       itemscustomers:ItemCustomers_LastSaleValue ,
+       itemscustomers:ItemCustomers_Notes ,
+       itemscustomers:ItemCustomers_Variant ,
+       itemscustomers:ItemCustomers_UoMStandardPrice .
+
+itemscustomers:ItemCustomers_Item a mago:Field ;
+    mago:columnName "Item" ;
+    mago:externalReference  items:Items ;
+    mago:description "Item code." .
+
+itemscustomers:ItemCustomers_Customer a mago:Field ;
+    mago:columnName "Customer" ;
+    mago:externalReference  customers:Customers ;
+    mago:description "Customer code." .
+
+itemscustomers:ItemCustomers_CustomerCode a mago:Field ;
+    mago:columnName "CustomerCode" ;
+    mago:description "The eventual coding that the customer assigns to the present item." .
+
+itemscustomers:ItemCustomers_CustomerDescription a mago:Field ;
+    mago:columnName "CustomerDescription" ;
+    mago:description "The eventual description that the customer assigns to the present item." .
+
+itemscustomers:ItemCustomers_StandardPrice a mago:Field ;
+    mago:columnName "StandardPrice" ;
+    mago:description "The typical sale price." .
+
+itemscustomers:ItemCustomers_DiscountFormula a mago:Field ;
+    mago:columnName "DiscountFormula" ;
+    mago:description "Typical Discount Formula." .
+
+itemscustomers:ItemCustomers_LastDiscountFormula a mago:Field ;
+    mago:columnName "LastDiscountFormula" ;
+    mago:description "Last sale discount formula." .
+
+itemscustomers:ItemCustomers_LastPrice a mago:Field ;
+    mago:columnName "LastPrice" ;
+    mago:description "Last sale unit price." .
+
+itemscustomers:ItemCustomers_LastPriceCurrency a mago:Field ;
+    mago:columnName "LastPriceCurrency" ;
+    mago:externalReference  currencies:Currencies ;
+    mago:description "Last sale price currency." .
+
+itemscustomers:ItemCustomers_LastPriceUoM a mago:Field ;
+    mago:columnName "LastPriceUoM" ;
+    mago:description "Last sale price UoM." .
+
+itemscustomers:ItemCustomers_MinOrderQty a mago:Field ;
+    mago:columnName "MinOrderQty" ;
+    mago:description "The item minimum amount the current customer can order." .
+
+itemscustomers:ItemCustomers_LastSaleDocNo a mago:Field ;
+    mago:columnName "LastSaleDocNo" ;
+    mago:description "Last sale document number." .
+
+itemscustomers:ItemCustomers_LastSaleDocDate a mago:Field ;
+    mago:columnName "LastSaleDocDate" ;
+    mago:description "Last sale document date." .
+
+itemscustomers:ItemCustomers_LastSaleQty a mago:Field ;
+    mago:columnName "LastSaleQty" ;
+    mago:description "Last sale quantity." .
+
+itemscustomers:ItemCustomers_LastSaleValue a mago:Field ;
+    mago:columnName "LastSaleValue" ;
+    mago:description "Last sale total value." .
+
+itemscustomers:ItemCustomers_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "Fields for notes." .
+
+itemscustomers:ItemCustomers_Variant a mago:Field ;
+    mago:columnName "Variant" ;
+    mago:externalReference  items:Items ;
+    mago:description "Variant." .
+
+itemscustomers:ItemCustomers_UoMStandardPrice a mago:Field ;
+    mago:columnName "UoMStandardPrice" ;
+    mago:description "Unit of misure of standard price." .
+

@@ -1,0 +1,312 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+@prefix titles:  <https://www.microarea.it/ontology/titles#> .
+@prefix isocountrycodes:  <https://www.microarea.it/ontology/isocountrycodes#> .
+
+@prefix company:  <https://www.microarea.it/ontology/company#> .
+
+<https://www.microarea.it/ontology/company>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+company:Company a mago:Document ;
+    mago:namespace "ERP.Company.Documents.Company" ;
+    mago:description "Company Master Data" ;
+    mago:hasDBT
+        company:Company_Company ,
+       company:Company_Branches ,
+       company:Company_People .
+
+company:Company_Company a mago:DBTMaster ;
+    mago:namespace "ERP.Company.Documents.Company.Company" ;
+    mago:hasField
+       company:Company_CompanyId ,
+       company:Company_TitleCode ,
+       company:Company_CompanyName ,
+       company:Company_TaxIdNumber ,
+       company:Company_FiscalCode ,
+       company:Company_Address ,
+       company:Company_ZIPCode ,
+       company:Company_City ,
+       company:Company_County ,
+       company:Company_Country ,
+       company:Company_Telephone1 ,
+       company:Company_Telephone2 ,
+       company:Company_Telex ,
+       company:Company_Fax ,
+       company:Company_Internet ,
+       company:Company_EMail ,
+       company:Company_ISOCountryCode .
+
+company:Company_CompanyId a mago:Field ;
+    mago:columnName "CompanyId" ;
+    mago:description "Unique identifier." .
+
+company:Company_TitleCode a mago:Field ;
+    mago:columnName "TitleCode" ;
+    mago:externalReference  titles:Titles ;
+    mago:description "N/A" .
+
+company:Company_CompanyName a mago:Field ;
+    mago:columnName "CompanyName" ;
+    mago:description "N/A" .
+
+company:Company_TaxIdNumber a mago:Field ;
+    mago:columnName "TaxIdNumber" ;
+    mago:description "N/A" .
+
+company:Company_FiscalCode a mago:Field ;
+    mago:columnName "FiscalCode" ;
+    mago:description "N/A" .
+
+company:Company_Address a mago:Field ;
+    mago:columnName "Address" ;
+    mago:description "N/A" .
+
+company:Company_ZIPCode a mago:Field ;
+    mago:columnName "ZIPCode" ;
+    mago:description "N/A" .
+
+company:Company_City a mago:Field ;
+    mago:columnName "City" ;
+    mago:description "N/A" .
+
+company:Company_County a mago:Field ;
+    mago:columnName "County" ;
+    mago:description "N/A" .
+
+company:Company_Country a mago:Field ;
+    mago:columnName "Country" ;
+    mago:description "N/A" .
+
+company:Company_Telephone1 a mago:Field ;
+    mago:columnName "Telephone1" ;
+    mago:description "N/A" .
+
+company:Company_Telephone2 a mago:Field ;
+    mago:columnName "Telephone2" ;
+    mago:description "N/A" .
+
+company:Company_Telex a mago:Field ;
+    mago:columnName "Telex" ;
+    mago:description "N/A" .
+
+company:Company_Fax a mago:Field ;
+    mago:columnName "Fax" ;
+    mago:description "N/A" .
+
+company:Company_Internet a mago:Field ;
+    mago:columnName "Internet" ;
+    mago:description "N/A" .
+
+company:Company_EMail a mago:Field ;
+    mago:columnName "EMail" ;
+    mago:description "N/A" .
+
+company:Company_ISOCountryCode a mago:Field ;
+    mago:columnName "ISOCountryCode" ;
+    mago:externalReference  isocountrycodes:ISOCountryCodes ;
+    mago:description "N/A" .
+
+company:Company_Branches a mago:DBTSlaveBuffered ;
+    mago:namespace "ERP.Company.Documents.Company.Branches" ;
+    mago:hasField
+       company:Branches_CompanyId ,
+       company:Branches_Branch ,
+       company:Branches_BranchType ,
+       company:Branches_TitleCode ,
+       company:Branches_CompanyName ,
+       company:Branches_Address ,
+       company:Branches_ZIPCode ,
+       company:Branches_City ,
+       company:Branches_County ,
+       company:Branches_Country ,
+       company:Branches_Telephone1 ,
+       company:Branches_Telephone2 ,
+       company:Branches_Telex ,
+       company:Branches_Fax ,
+       company:Branches_Internet ,
+       company:Branches_EMail ,
+       company:Branches_TaxIdNumber .
+
+company:Branches_CompanyId a mago:Field ;
+    mago:columnName "CompanyId" ;
+    mago:description "Field only for internal use." .
+
+company:Branches_Branch a mago:Field ;
+    mago:columnName "Branch" ;
+    mago:description "N/A" .
+
+company:Branches_BranchType a mago:Field ;
+    mago:columnName "BranchType" ;
+    mago:description "Indicates the type of address.<br>Fiscal Domicile and Registered Office are used in Annual Tax reporting, in Tax Lists File, in F24 Form, in Tax declaration.<br>Delegate is used in Intrastat list" .
+
+company:Branches_TitleCode a mago:Field ;
+    mago:columnName "TitleCode" ;
+    mago:externalReference  titles:Titles ;
+    mago:description "N/A" .
+
+company:Branches_CompanyName a mago:Field ;
+    mago:columnName "CompanyName" ;
+    mago:description "This description is present in all fiscal documents." .
+
+company:Branches_Address a mago:Field ;
+    mago:columnName "Address" ;
+    mago:description "N/A" .
+
+company:Branches_ZIPCode a mago:Field ;
+    mago:columnName "ZIPCode" ;
+    mago:description "N/A" .
+
+company:Branches_City a mago:Field ;
+    mago:columnName "City" ;
+    mago:description "N/A" .
+
+company:Branches_County a mago:Field ;
+    mago:columnName "County" ;
+    mago:description "N/A" .
+
+company:Branches_Country a mago:Field ;
+    mago:columnName "Country" ;
+    mago:description "N/A" .
+
+company:Branches_Telephone1 a mago:Field ;
+    mago:columnName "Telephone1" ;
+    mago:description "N/A" .
+
+company:Branches_Telephone2 a mago:Field ;
+    mago:columnName "Telephone2" ;
+    mago:description "N/A" .
+
+company:Branches_Telex a mago:Field ;
+    mago:columnName "Telex" ;
+    mago:description "N/A" .
+
+company:Branches_Fax a mago:Field ;
+    mago:columnName "Fax" ;
+    mago:description "N/A" .
+
+company:Branches_Internet a mago:Field ;
+    mago:columnName "Internet" ;
+    mago:description "N/A" .
+
+company:Branches_EMail a mago:Field ;
+    mago:columnName "EMail" ;
+    mago:description "N/A" .
+
+company:Branches_TaxIdNumber a mago:Field ;
+    mago:columnName "TaxIdNumber" ;
+    mago:description "N/A" .
+
+company:Company_People a mago:DBTSlaveBuffered ;
+    mago:namespace "ERP.Company.Documents.Company.People" ;
+    mago:hasField
+       company:People_CompanyId ,
+       company:People_Person ,
+       company:People_TitleCode ,
+       company:People_Name ,
+       company:People_LastName ,
+       company:People_DateOfBirth ,
+       company:People_Gender ,
+       company:People_CityOfBirth ,
+       company:People_CountyOfBirth ,
+       company:People_DomicileCity ,
+       company:People_DomicileCounty ,
+       company:People_DomicileAddress ,
+       company:People_DomicileZip ,
+       company:People_DomicileFC ,
+       company:People_Telephone1 ,
+       company:People_Telephone2 ,
+       company:People_Fax ,
+       company:People_EMail ,
+       company:People_ISOCountryCodeOfBirth ,
+       company:People_DomicileISOCountryCode .
+
+company:People_CompanyId a mago:Field ;
+    mago:columnName "CompanyId" ;
+    mago:description "Field only for internal use." .
+
+company:People_Person a mago:Field ;
+    mago:columnName "Person" ;
+    mago:description "For each value of enumerative 'Person' can be associated only one record.<br>In particular, the record concerning the NaturalPerson can be inserted only if the flag 'NaturalPerson' in the master table is TRUE." .
+
+company:People_TitleCode a mago:Field ;
+    mago:columnName "TitleCode" ;
+    mago:externalReference  titles:Titles ;
+    mago:description "N/A" .
+
+company:People_Name a mago:Field ;
+    mago:columnName "Name" ;
+    mago:description "N/A" .
+
+company:People_LastName a mago:Field ;
+    mago:columnName "LastName" ;
+    mago:description "N/A" .
+
+company:People_DateOfBirth a mago:Field ;
+    mago:columnName "DateOfBirth" ;
+    mago:description "N/A" .
+
+company:People_Gender a mago:Field ;
+    mago:columnName "Gender" ;
+    mago:description "N/A" .
+
+company:People_CityOfBirth a mago:Field ;
+    mago:columnName "CityOfBirth" ;
+    mago:description "N/A" .
+
+company:People_CountyOfBirth a mago:Field ;
+    mago:columnName "CountyOfBirth" ;
+    mago:description "N/A" .
+
+company:People_DomicileCity a mago:Field ;
+    mago:columnName "DomicileCity" ;
+    mago:description "N/A" .
+
+company:People_DomicileCounty a mago:Field ;
+    mago:columnName "DomicileCounty" ;
+    mago:description "N/A" .
+
+company:People_DomicileAddress a mago:Field ;
+    mago:columnName "DomicileAddress" ;
+    mago:description "N/A" .
+
+company:People_DomicileZip a mago:Field ;
+    mago:columnName "DomicileZip" ;
+    mago:description "N/A" .
+
+company:People_DomicileFC a mago:Field ;
+    mago:columnName "DomicileFC" ;
+    mago:description "N/A" .
+
+company:People_Telephone1 a mago:Field ;
+    mago:columnName "Telephone1" ;
+    mago:description "N/A" .
+
+company:People_Telephone2 a mago:Field ;
+    mago:columnName "Telephone2" ;
+    mago:description "N/A" .
+
+company:People_Fax a mago:Field ;
+    mago:columnName "Fax" ;
+    mago:description "N/A" .
+
+company:People_EMail a mago:Field ;
+    mago:columnName "EMail" ;
+    mago:description "N/A" .
+
+company:People_ISOCountryCodeOfBirth a mago:Field ;
+    mago:columnName "ISOCountryCodeOfBirth" ;
+    mago:description "N/A" .
+
+company:People_DomicileISOCountryCode a mago:Field ;
+    mago:columnName "DomicileISOCountryCode" ;
+    mago:description "Domicile ISO Country Code" .
+

@@ -1,0 +1,123 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+@prefix items:  <https://www.microarea.it/ontology/items#> .
+@prefix suppliers:  <https://www.microarea.it/ontology/suppliers#> .
+@prefix currencies:  <https://www.microarea.it/ontology/currencies#> .
+
+@prefix itemssuppliers:  <https://www.microarea.it/ontology/itemssuppliers#> .
+
+<https://www.microarea.it/ontology/itemssuppliers>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+itemssuppliers:ItemsSuppliers a mago:Document ;
+    mago:namespace "ERP.Items.Documents.ItemsSuppliers" ;
+    mago:description "Suppliers by Item" ;
+    mago:hasDBT
+        itemssuppliers:ItemsSuppliers_ItemSuppliers .
+
+itemssuppliers:ItemsSuppliers_ItemSuppliers a mago:DBTMaster ;
+    mago:namespace "ERP.Items.Documents.ItemsSuppliers.ItemSuppliers" ;
+    mago:hasField
+       itemssuppliers:ItemSuppliers_Item ,
+       itemssuppliers:ItemSuppliers_Supplier ,
+       itemssuppliers:ItemSuppliers_SupplierCode ,
+       itemssuppliers:ItemSuppliers_SupplierDescription ,
+       itemssuppliers:ItemSuppliers_Currency ,
+       itemssuppliers:ItemSuppliers_StandardPrice ,
+       itemssuppliers:ItemSuppliers_DiscountFormula ,
+       itemssuppliers:ItemSuppliers_LastDiscountFormula ,
+       itemssuppliers:ItemSuppliers_LastPrice ,
+       itemssuppliers:ItemSuppliers_LastPriceCurrency ,
+       itemssuppliers:ItemSuppliers_LastPriceUoM ,
+       itemssuppliers:ItemSuppliers_MinOrderQty ,
+       itemssuppliers:ItemSuppliers_LastPurchaseDocNo ,
+       itemssuppliers:ItemSuppliers_LastPurchaseDocDate ,
+       itemssuppliers:ItemSuppliers_LastPurchaseQty ,
+       itemssuppliers:ItemSuppliers_LastPurchaseValue ,
+       itemssuppliers:ItemSuppliers_Notes ,
+       itemssuppliers:ItemSuppliers_UoMStandardPrice .
+
+itemssuppliers:ItemSuppliers_Item a mago:Field ;
+    mago:columnName "Item" ;
+    mago:externalReference  items:Items ;
+    mago:description "Item code." .
+
+itemssuppliers:ItemSuppliers_Supplier a mago:Field ;
+    mago:columnName "Supplier" ;
+    mago:externalReference  suppliers:Suppliers ;
+    mago:description "Supplier code." .
+
+itemssuppliers:ItemSuppliers_SupplierCode a mago:Field ;
+    mago:columnName "SupplierCode" ;
+    mago:description "The eventual coding that the supplier assigns to the present item." .
+
+itemssuppliers:ItemSuppliers_SupplierDescription a mago:Field ;
+    mago:columnName "SupplierDescription" ;
+    mago:description "The eventual description that the supplier assigns to the present item." .
+
+itemssuppliers:ItemSuppliers_Currency a mago:Field ;
+    mago:columnName "Currency" ;
+    mago:description "Currency. It is proposed by the program according to the supplier master data but it can be modified by the user." .
+
+itemssuppliers:ItemSuppliers_StandardPrice a mago:Field ;
+    mago:columnName "StandardPrice" ;
+    mago:description "The typical purchase price." .
+
+itemssuppliers:ItemSuppliers_DiscountFormula a mago:Field ;
+    mago:columnName "DiscountFormula" ;
+    mago:description "Typical Discount Formula." .
+
+itemssuppliers:ItemSuppliers_LastDiscountFormula a mago:Field ;
+    mago:columnName "LastDiscountFormula" ;
+    mago:description "Last purchase discount formula." .
+
+itemssuppliers:ItemSuppliers_LastPrice a mago:Field ;
+    mago:columnName "LastPrice" ;
+    mago:description "Last purchase unit price." .
+
+itemssuppliers:ItemSuppliers_LastPriceCurrency a mago:Field ;
+    mago:columnName "LastPriceCurrency" ;
+    mago:externalReference  currencies:Currencies ;
+    mago:description "Last purchase price currency." .
+
+itemssuppliers:ItemSuppliers_LastPriceUoM a mago:Field ;
+    mago:columnName "LastPriceUoM" ;
+    mago:description "Last purchase price UoM." .
+
+itemssuppliers:ItemSuppliers_MinOrderQty a mago:Field ;
+    mago:columnName "MinOrderQty" ;
+    mago:description "Item minimum amount that can be ordered." .
+
+itemssuppliers:ItemSuppliers_LastPurchaseDocNo a mago:Field ;
+    mago:columnName "LastPurchaseDocNo" ;
+    mago:description "Last purchase document number." .
+
+itemssuppliers:ItemSuppliers_LastPurchaseDocDate a mago:Field ;
+    mago:columnName "LastPurchaseDocDate" ;
+    mago:description "Last purchase document date." .
+
+itemssuppliers:ItemSuppliers_LastPurchaseQty a mago:Field ;
+    mago:columnName "LastPurchaseQty" ;
+    mago:description "Last purchase quantity." .
+
+itemssuppliers:ItemSuppliers_LastPurchaseValue a mago:Field ;
+    mago:columnName "LastPurchaseValue" ;
+    mago:description "Last purchase total value." .
+
+itemssuppliers:ItemSuppliers_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "Fields for notes." .
+
+itemssuppliers:ItemSuppliers_UoMStandardPrice a mago:Field ;
+    mago:columnName "UoMStandardPrice" ;
+    mago:description "Unit of misure of standard price." .
+
+

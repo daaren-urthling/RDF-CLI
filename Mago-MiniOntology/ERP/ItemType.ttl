@@ -1,0 +1,46 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix itemtype:  <https://www.microarea.it/ontology/itemtype#> .
+
+<https://www.microarea.it/ontology/itemtype>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+itemtype:ItemType a mago:Document ;
+    mago:namespace "ERP.Items.Documents.ItemType" ;
+    mago:description "Item Type" ;
+    mago:hasDBT
+        itemtype:ItemType_ItemType .
+
+itemtype:ItemType_ItemType a mago:DBTMaster ;
+    mago:namespace "ERP.Items.Documents.ItemType.ItemType" ;
+    mago:hasField
+       itemtype:ItemType_CodeType ,
+       itemtype:ItemType_Description ,
+       itemtype:ItemType_DiscountFormula ,
+       itemtype:ItemType_Notes .
+
+itemtype:ItemType_CodeType a mago:Field ;
+    mago:columnName "CodeType" ;
+    mago:description "The univocal code which identifies the item type." .
+
+itemtype:ItemType_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "Description of the item type." .
+
+itemtype:ItemType_DiscountFormula a mago:Field ;
+    mago:columnName "DiscountFormula" ;
+    mago:description "Discount formula." .
+
+itemtype:ItemType_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "Descriptive text." .
+

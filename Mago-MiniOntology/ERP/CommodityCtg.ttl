@@ -1,0 +1,51 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix commodityctg:  <https://www.microarea.it/ontology/commodityctg#> .
+
+<https://www.microarea.it/ontology/commodityctg>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+commodityctg:CommodityCtg a mago:Document ;
+    mago:namespace "ERP.Items.Documents.CommodityCtg" ;
+    mago:description "Commodity Categories" ;
+    mago:hasDBT
+        commodityctg:CommodityCtg_CommodityCategories .
+
+commodityctg:CommodityCtg_CommodityCategories a mago:DBTMaster ;
+    mago:namespace "ERP.Items.Documents.CommodityCtg.CommodityCategories" ;
+    mago:hasField
+       commodityctg:CommodityCategories_Category ,
+       commodityctg:CommodityCategories_Description ,
+       commodityctg:CommodityCategories_DiscountFormula ,
+       commodityctg:CommodityCategories_Notes ,
+       commodityctg:CommodityCategories_PerishablesType .
+
+commodityctg:CommodityCategories_Category a mago:Field ;
+    mago:columnName "Category" ;
+    mago:description "The univocal code which identifies the commodity category." .
+
+commodityctg:CommodityCategories_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "Commodity category description." .
+
+commodityctg:CommodityCategories_DiscountFormula a mago:Field ;
+    mago:columnName "DiscountFormula" ;
+    mago:description "Discount formula." .
+
+commodityctg:CommodityCategories_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "Descriptive text." .
+
+commodityctg:CommodityCategories_PerishablesType a mago:Field ;
+    mago:columnName "PerishablesType" ;
+    mago:description "It indicates the perishables type of the items that belong to this commodity category." .
+

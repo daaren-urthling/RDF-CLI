@@ -1,0 +1,9 @@
+SELECT ?source ?target
+WHERE {
+    ?source mago:externalReference ?target .
+
+    FILTER NOT EXISTS {
+        ?target a mago:Document .
+    }
+}
+ORDER BY ?source

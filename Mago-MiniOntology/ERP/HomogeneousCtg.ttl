@@ -1,0 +1,41 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix homogeneousctg:  <https://www.microarea.it/ontology/homogeneousctg#> .
+
+<https://www.microarea.it/ontology/homogeneousctg>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+homogeneousctg:HomogeneousCtg a mago:Document ;
+    mago:namespace "ERP.Items.Documents.HomogeneousCtg" ;
+    mago:description "Homogeneous Categories" ;
+    mago:hasDBT
+        homogeneousctg:HomogeneousCtg_HomogeneousCategories .
+
+homogeneousctg:HomogeneousCtg_HomogeneousCategories a mago:DBTMaster ;
+    mago:namespace "ERP.Items.Documents.HomogeneousCtg.HomogeneousCategories" ;
+    mago:hasField
+       homogeneousctg:HomogeneousCategories_Category ,
+       homogeneousctg:HomogeneousCategories_Description ,
+       homogeneousctg:HomogeneousCategories_Notes .
+
+homogeneousctg:HomogeneousCategories_Category a mago:Field ;
+    mago:columnName "Category" ;
+    mago:description "The univocal code which identifies the homogeneous category." .
+
+homogeneousctg:HomogeneousCategories_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "Description category." .
+
+homogeneousctg:HomogeneousCategories_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "Field for notes." .
+

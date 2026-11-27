@@ -1,0 +1,237 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+@prefix commodityctg:  <https://www.microarea.it/ontology/commodityctg#> .
+@prefix homogeneousctg:  <https://www.microarea.it/ontology/homogeneousctg#> .
+@prefix commissioncategories:  <https://www.microarea.it/ontology/commissioncategories#> .
+@prefix isocountrycodes:  <https://www.microarea.it/ontology/isocountrycodes#> .
+
+@prefix items:  <https://www.microarea.it/ontology/items#> .
+
+<https://www.microarea.it/ontology/items>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+items:Items a mago:Document ;
+    mago:namespace "ERP.Items.Documents.Items" ;
+    mago:description "Item Master Data" ;
+    mago:hasDBT
+        items:Items_Items ,
+        items:Items_GoodsData ,
+        items:Items_AlternativeUoM ,
+        items:Items_PurchaseBarCode ,
+        items:Items_Notes .
+
+items:Items_Items a mago:DBTMaster ;
+    mago:namespace "ERP.Items.Documents.Items.Items" ;
+    mago:hasField
+       items:Items_Item ,
+       items:Items_SaleBarCode ,
+       items:Items_Description ,
+       items:Items_IsGood ,
+       items:Items_BaseUoM ,
+       items:Items_BasePrice ,
+       items:Items_DiscountFormula ,
+       items:Items_Markup ,
+       items:Items_ItemType ,
+       items:Items_CommodityCtg ,
+       items:Items_HomogeneousCtg ,
+       items:Items_AvailabilityDate ,
+       items:Items_DescriptionText .
+
+items:Items_Item a mago:Field ;
+    mago:columnName "Item" ;
+    mago:description "The univocal code which identifies the item." .
+
+items:Items_SaleBarCode a mago:Field ;
+    mago:columnName "SaleBarCode" ;
+    mago:description "The item sale barcode." .
+
+items:Items_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "The master description of the item." .
+
+items:Items_IsGood a mago:Field ;
+    mago:columnName "IsGood" ;
+    mago:description "It identifies if the item is of good or service type. If enabled the item is of good type." .
+
+items:Items_BaseUoM a mago:Field ;
+    mago:columnName "BaseUoM" ;
+    mago:description "The basic unity of measure of the item. The amounts shown in the 'fiscal data' tab are always expressed in the basic unity of measure." .
+
+items:Items_BasePrice a mago:Field ;
+    mago:columnName "BasePrice" ;
+    mago:description "The item base price. It participates to one of the many prices proposed in sale phase." .
+
+items:Items_DiscountFormula a mago:Field ;
+    mago:columnName "DiscountFormula" ;
+    mago:description "Discount formula." .
+
+items:Items_Markup a mago:Field ;
+    mago:columnName "Markup" ;
+    mago:description "The item markup percentage. A profit margin on the last or standard cost can be proposed as sales price." .
+
+items:Items_ItemType a mago:Field ;
+    mago:columnName "ItemType" ;
+    mago:description "Field for internal use." .
+
+items:Items_CommodityCtg a mago:Field ;
+    mago:columnName "CommodityCtg" ;
+    mago:externalReference  commodityctg:CommodityCtg ;
+    mago:description "The commodity category code of the item." .
+
+items:Items_HomogeneousCtg a mago:Field ;
+    mago:columnName "HomogeneousCtg" ;
+    mago:externalReference  homogeneousctg:HomogeneousCtg ;
+    mago:description "The homogeneous category code of the item." .
+
+items:Items_AvailabilityDate a mago:Field ;
+    mago:columnName "AvailabilityDate" ;
+    mago:description "It shows the date from which the item will be available in stock (item in rearrangement)." .
+
+items:Items_DescriptionText a mago:Field ;
+    mago:columnName "DescriptionText" ;
+    mago:description "It contains the namespace of the detailed description text." .
+
+items:Items_GoodsData a mago:DBTSlave ;
+    mago:namespace "ERP.Items.Documents.Items.GoodsData" ;
+    mago:hasField
+       items:GoodsData_Item ,
+       items:GoodsData_Supplier ,
+       items:GoodsData_Department ,
+       items:GoodsData_ReceiptUoM ,
+       items:GoodsData_IssueUoM ,
+       items:GoodsData_ReportUoM ,
+       items:GoodsData_MinimumStock ,
+       items:GoodsData_MaximumStock .
+
+items:GoodsData_Item a mago:Field ;
+    mago:columnName "Item" ;
+    mago:description "Item code. It links this table with the MA_Items table." .
+
+items:GoodsData_Supplier a mago:Field ;
+    mago:columnName "Supplier" ;
+    mago:description "Preferred Supplier. It is used by the Generate Purchase Orders from Reserved/Shortage procedure." .
+
+items:GoodsData_Department a mago:Field ;
+    mago:columnName "Department" ;
+    mago:description "Item department." .
+
+items:GoodsData_ReceiptUoM a mago:Field ;
+    mago:columnName "ReceiptUoM" ;
+    mago:description "Unit of misure used in receipt documents." .
+
+items:GoodsData_IssueUoM a mago:Field ;
+    mago:columnName "IssueUoM" ;
+    mago:description "Unit of misure used in issue documents." .
+
+items:GoodsData_ReportUoM a mago:Field ;
+    mago:columnName "ReportUoM" ;
+    mago:description "Unit of misure used for the various interrogations." .
+
+items:GoodsData_MinimumStock a mago:Field ;
+    mago:columnName "MinimumStock" ;
+    mago:description "Minimum stock. It is used by the Generate Purchase Orders from Reserved/Shortage procedure." .
+
+items:GoodsData_MaximumStock a mago:Field ;
+    mago:columnName "MaximumStock" ;
+    mago:description "Maximum stock. It is used by the Generate Purchase Orders from Reserved/Shortage procedure." .
+
+items:Items_AlternativeUoM a mago:DBTSlaveBuffered ;
+    mago:namespace "ERP.Items.Documents.Items.AlternativeUoM" ;
+    mago:hasField
+       items:AlternativeUoM_Item ,
+       items:AlternativeUoM_ComparableUoM ,
+       items:AlternativeUoM_NoOfPacksCompUoM ,
+       items:AlternativeUoM_BaseUoMQty ,
+       items:AlternativeUoM_CompUoMQty ,
+       items:AlternativeUoM_Notes .
+
+items:AlternativeUoM_Item a mago:Field ;
+    mago:columnName "Item" ;
+    mago:description "Item code. It links this table with the MA_Items table." .
+
+items:AlternativeUoM_ComparableUoM a mago:Field ;
+    mago:columnName "ComparableUoM" ;
+    mago:description "Alternative unit of measure." .
+
+items:AlternativeUoM_NoOfPacksCompUoM a mago:Field ;
+    mago:columnName "NoOfPacksCompUoM" ;
+    mago:description "It contains the number of packs in comparable unit of measure." .
+
+items:AlternativeUoM_BaseUoMQty a mago:Field ;
+    mago:columnName "BaseUoMQty" ;
+    mago:description "It contains the quantity in base unit of measure." .
+
+items:AlternativeUoM_CompUoMQty a mago:Field ;
+    mago:columnName "CompUoMQty" ;
+    mago:description "It contains the quantity in comparable unit of measure." .
+
+items:AlternativeUoM_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "Descriptive text. It can be manually entered by the user." .
+
+items:Items_PurchaseBarCode a mago:DBTSlaveBuffered ;
+    mago:namespace "ERP.Items.Documents.Items.PurchaseBarCode" ;
+    mago:hasField
+       items:PurchaseBarCode_Item ,
+       items:PurchaseBarCode_BarCode ,
+       items:PurchaseBarCode_BarCodeType ,
+       items:PurchaseBarCode_Notes ,
+       items:PurchaseBarCode_UoM ,
+       items:PurchaseBarCode_VariantCode ,
+       items:PurchaseBarCode_DefaultBarCode .
+
+items:PurchaseBarCode_Item a mago:Field ;
+    mago:columnName "Item" ;
+    mago:description "Item code. It links this table with the MA_Items table." .
+
+items:PurchaseBarCode_BarCode a mago:Field ;
+    mago:columnName "BarCode" ;
+    mago:description "Purchase barcode." .
+
+items:PurchaseBarCode_BarCodeType a mago:Field ;
+    mago:columnName "BarCodeType" ;
+    mago:description "Barcode type." .
+
+items:PurchaseBarCode_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "Descriptive text. It can be manually entered by the user." .
+
+items:PurchaseBarCode_UoM a mago:Field ;
+    mago:columnName "UoM" ;
+    mago:description "Unit of misure." .
+
+items:PurchaseBarCode_VariantCode a mago:Field ;
+    mago:columnName "VariantCode" ;
+    mago:description "Variant Code" .
+
+items:PurchaseBarCode_DefaultBarCode a mago:Field ;
+    mago:columnName "DefaultBarCode" ;
+    mago:description "Default Barcode" .
+
+
+items:Items_Notes a mago:DBTSlaveBuffered ;
+    mago:namespace "ERP.Items.Documents.Items.Notes" ;
+    mago:hasField
+       items:Notes_Item ,
+       items:Notes_Line ,
+       items:Notes_Notes .
+
+items:Notes_Item a mago:Field ;
+    mago:columnName "Item" ;
+    mago:description "Item code. It links this table to the MA_Items table." .
+
+items:Notes_Line a mago:Field ;
+    mago:columnName "Line" ;
+    mago:description "Line." .
+
+items:Notes_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "This field contains the note text." .

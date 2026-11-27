@@ -1,0 +1,33 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://mago.example.org/ontology>
+    a owl:Ontology ;
+
+    owl:imports
+        <https://mago.example.org/ontology/core> ,
+        <https://www.microarea.it/ontology/commodityctg#> ,
+        <https://www.microarea.it/ontology/company#> ,
+        <https://www.microarea.it/ontology/contactorigin#> ,
+        <https://www.microarea.it/ontology/contacts#> ,
+        <https://www.microarea.it/ontology/contactspecification#> ,
+        <https://www.microarea.it/ontology/counties#> ,
+        <https://www.microarea.it/ontology/currencies#> ,
+        <https://www.microarea.it/ontology/customerclassification#> ,
+        <https://www.microarea.it/ontology/customers#> ,
+        <https://www.microarea.it/ontology/customerscategories#> ,
+        <https://www.microarea.it/ontology/customerspecification#> ,
+        <https://www.microarea.it/ontology/departments#> ,
+        <https://www.microarea.it/ontology/homogeneousctg#> ,
+        <https://www.microarea.it/ontology/isocountrycodes#> ,
+        <https://www.microarea.it/ontology/items#> ,
+        <https://www.microarea.it/ontology/itemscustomers#> ,
+        <https://www.microarea.it/ontology/itemssuppliers#> ,
+        <https://www.microarea.it/ontology/itemtype#> ,
+        <https://www.microarea.it/ontology/prospectivesuppliers#> ,
+        <https://www.microarea.it/ontology/supplierclassification#> ,
+        <https://www.microarea.it/ontology/suppliers#> ,
+        <https://www.microarea.it/ontology/supplierscategories#> ,
+        <https://www.microarea.it/ontology/supplierspecification#> ,
+        <https://www.microarea.it/ontology/titles#> ,
+        <https://www.microarea.it/ontology/unitsofmeasure#> .
+        

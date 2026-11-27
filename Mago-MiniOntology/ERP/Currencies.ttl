@@ -1,0 +1,127 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix currencies:  <https://www.microarea.it/ontology/currencies#> .
+
+<https://www.microarea.it/ontology/currencies>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+currencies:Currencies a mago:Document ;
+    mago:namespace "ERP.Company.Documents.Currencies" ;
+    mago:description "Currencies and Fixings" ;
+    mago:hasDBT
+        currencies:Currencies_Currencies ,
+       currencies:Currencies_Fixing .
+
+currencies:Currencies_Currencies a mago:DBTMaster ;
+    mago:namespace "ERP.Company.Documents.Currencies.Currencies" ;
+    mago:hasField
+       currencies:Currencies_Currency ,
+       currencies:Currencies_Description ,
+       currencies:Currencies_InternationalCode ,
+       currencies:Currencies_Symbol ,
+       currencies:Currencies_AmountRoundingDigit ,
+       currencies:Currencies_AmountRoundingType ,
+       currencies:Currencies_Notes ,
+       currencies:Currencies_Disabled ,
+       currencies:Currencies_TaxAmountRoundingDigit ,
+       currencies:Currencies_TaxAmountRoundingType ,
+       currencies:Currencies_NoOfDecimals ,
+       currencies:Currencies_IsEUCurrency .
+
+currencies:Currencies_Currency a mago:Field ;
+    mago:columnName "Currency" ;
+    mago:description "N/A" .
+
+currencies:Currencies_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "N/A" .
+
+currencies:Currencies_InternationalCode a mago:Field ;
+    mago:columnName "InternationalCode" ;
+    mago:description "N/A" .
+
+currencies:Currencies_Symbol a mago:Field ;
+    mago:columnName "Symbol" ;
+    mago:description "This field is used to identify the currency of the express values in the lists which take back monetary amounts" .
+
+currencies:Currencies_AmountRoundingDigit a mago:Field ;
+    mago:columnName "AmountRoundingDigit" ;
+    mago:description "Digit to which round the monetary amounts." .
+
+currencies:Currencies_AmountRoundingType a mago:Field ;
+    mago:columnName "AmountRoundingType" ;
+    mago:description "Rounding method" .
+
+currencies:Currencies_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "N/A" .
+
+currencies:Currencies_Disabled a mago:Field ;
+    mago:columnName "Disabled" ;
+    mago:description "N/A" .
+
+currencies:Currencies_TaxAmountRoundingDigit a mago:Field ;
+    mago:columnName "TaxAmountRoundingDigit" ;
+    mago:description "Digit to which round the monetary amounts which represent taxes." .
+
+currencies:Currencies_TaxAmountRoundingType a mago:Field ;
+    mago:columnName "TaxAmountRoundingType" ;
+    mago:description "Rounding method for Tax amount only" .
+
+currencies:Currencies_NoOfDecimals a mago:Field ;
+    mago:columnName "NoOfDecimals" ;
+    mago:description "Number of decimal managed by the currency." .
+
+currencies:Currencies_IsEUCurrency a mago:Field ;
+    mago:columnName "IsEUCurrency" ;
+    mago:description "It indicates if the currency will converge in the euro at the end of the transient period." .
+
+
+currencies:Currencies_Fixing a mago:DBTSlaveBuffered ;
+    mago:namespace "ERP.Company.Documents.Currencies.Fixing" ;
+    mago:hasField
+       currencies:Fixing_Currency ,
+       currencies:Fixing_ReferredCurrency ,
+       currencies:Fixing_FixingDate ,
+       currencies:Fixing_Fixing ,
+       currencies:Fixing_SaleFixing ,
+       currencies:Fixing_PurchaseFixing ,
+       currencies:Fixing_Notes .
+
+currencies:Fixing_Currency a mago:Field ;
+    mago:columnName "Currency" ;
+    mago:description "N/A" .
+
+currencies:Fixing_ReferredCurrency a mago:Field ;
+    mago:columnName "ReferredCurrency" ;
+    mago:description "It is the currency to which the inserted fixing is reported." .
+
+currencies:Fixing_FixingDate a mago:Field ;
+    mago:columnName "FixingDate" ;
+    mago:description "Fixing date used to set the currency exchange rate towards the basic currency. It is proposed the nearest fixing date to the document date present in the currency master." .
+
+currencies:Fixing_Fixing a mago:Field ;
+    mago:columnName "Fixing" ;
+    mago:description "It is in relation to the header currency." .
+
+currencies:Fixing_SaleFixing a mago:Field ;
+    mago:columnName "SaleFixing" ;
+    mago:description "It is in relation to the header currency." .
+
+currencies:Fixing_PurchaseFixing a mago:Field ;
+    mago:columnName "PurchaseFixing" ;
+    mago:description "It is in relation to the header currency." .
+
+currencies:Fixing_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "N/A" .
+

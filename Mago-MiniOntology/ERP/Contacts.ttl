@@ -1,0 +1,373 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+@prefix titles:  <https://www.microarea.it/ontology/titles#> .
+@prefix isocountrycodes:  <https://www.microarea.it/ontology/isocountrycodes#> .
+@prefix currencies:  <https://www.microarea.it/ontology/currencies#> .
+@prefix customerscategories:  <https://www.microarea.it/ontology/customerscategories#> .
+
+@prefix contacts:  <https://www.microarea.it/ontology/contacts#> .
+
+<https://www.microarea.it/ontology/contacts>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+contacts:Contacts a mago:Document ;
+    mago:namespace "ERP.Contacts.Documents.Contacts" ;
+    mago:description "Contact Master Data" ;
+    mago:hasDBT
+        contacts:Contacts_DBTContacts ,
+        contacts:Contacts_DBTPeople ,
+        contacts:Contacts_DBTBranches ,
+        contacts:Contacts_DBTNotes .
+
+contacts:Contacts_DBTContacts a mago:DBTMaster ;
+    mago:namespace "erp.contacts.documents.Contacts.Contacts" ;
+    mago:hasField
+       contacts:Contacts_Contact ,
+       contacts:Contacts_CompanyName ,
+       contacts:Contacts_ISOCountryCode ,
+       contacts:Contacts_TaxIdNumber ,
+       contacts:Contacts_FiscalCode ,
+       contacts:Contacts_ContactsKind ,
+       contacts:Contacts_Address ,
+       contacts:Contacts_ZIPCode ,
+       contacts:Contacts_City ,
+       contacts:Contacts_County ,
+       contacts:Contacts_Country ,
+       contacts:Contacts_Telephone1 ,
+       contacts:Contacts_Telephone2 ,
+       contacts:Contacts_Telex ,
+       contacts:Contacts_Fax ,
+       contacts:Contacts_Internet ,
+       contacts:Contacts_EMail ,
+       contacts:Contacts_ContactPerson ,
+       contacts:Contacts_TitleCode ,
+       contacts:Contacts_NaturalPerson ,
+       contacts:Contacts_Currency ,
+       contacts:Contacts_SendDocumentsTo ,
+       contacts:Contacts_ShipToAddress ,
+       contacts:Contacts_Notes ,
+       contacts:Contacts_DiscountFormula ,
+       contacts:Contacts_Category ,
+       contacts:Contacts_ContactOrigin ,
+       contacts:Contacts_ContactSpecification .
+
+contacts:Contacts_Contact a mago:Field ;
+    mago:columnName "Contact" ;
+    mago:description "N/A" .
+
+contacts:Contacts_CompanyName a mago:Field ;
+    mago:columnName "CompanyName" ;
+    mago:description "N/A" .
+
+contacts:Contacts_ISOCountryCode a mago:Field ;
+    mago:columnName "ISOCountryCode" ;
+    mago:externalReference  isocountrycodes:ISOCountryCodes ;
+    mago:description "N/A" .
+
+contacts:Contacts_TaxIdNumber a mago:Field ;
+    mago:columnName "TaxIdNumber" ;
+    mago:description "N/A" .
+
+contacts:Contacts_FiscalCode a mago:Field ;
+    mago:columnName "FiscalCode" ;
+    mago:description "N/A" .
+
+contacts:Contacts_ContactsKind a mago:Field ;
+    mago:columnName "ContactsKind" ;
+    mago:description "Indicates the type of suppliers origin" .
+
+contacts:Contacts_Address a mago:Field ;
+    mago:columnName "Address" ;
+    mago:description "N/A" .
+
+contacts:Contacts_ZIPCode a mago:Field ;
+    mago:columnName "ZIPCode" ;
+    mago:description "N/A" .
+
+contacts:Contacts_City a mago:Field ;
+    mago:columnName "City" ;
+    mago:description "N/A" .
+
+contacts:Contacts_County a mago:Field ;
+    mago:columnName "County" ;
+    mago:description "N/A" .
+
+contacts:Contacts_Country a mago:Field ;
+    mago:columnName "Country" ;
+    mago:description "N/A" .
+
+contacts:Contacts_Telephone1 a mago:Field ;
+    mago:columnName "Telephone1" ;
+    mago:description "N/A" .
+
+contacts:Contacts_Telephone2 a mago:Field ;
+    mago:columnName "Telephone2" ;
+    mago:description "N/A" .
+
+contacts:Contacts_Telex a mago:Field ;
+    mago:columnName "Telex" ;
+    mago:description "N/A" .
+
+contacts:Contacts_Fax a mago:Field ;
+    mago:columnName "Fax" ;
+    mago:description "N/A" .
+
+contacts:Contacts_Internet a mago:Field ;
+    mago:columnName "Internet" ;
+    mago:description "N/A" .
+
+contacts:Contacts_EMail a mago:Field ;
+    mago:columnName "EMail" ;
+    mago:description "N/A" .
+
+contacts:Contacts_ContactPerson a mago:Field ;
+    mago:columnName "ContactPerson" ;
+    mago:description "N/A" .
+
+contacts:Contacts_TitleCode a mago:Field ;
+    mago:columnName "TitleCode" ;
+    mago:externalReference  titles:Titles ;
+    mago:description "N/A" .
+
+contacts:Contacts_NaturalPerson a mago:Field ;
+    mago:columnName "NaturalPerson" ;
+    mago:description "N/A" .
+
+contacts:Contacts_Currency a mago:Field ;
+    mago:columnName "Currency" ;
+    mago:externalReference  currencies:Currencies ;
+    mago:description "N/A" .
+
+contacts:Contacts_SendDocumentsTo a mago:Field ;
+    mago:columnName "SendDocumentsTo" ;
+    mago:description "N/A" .
+
+contacts:Contacts_ShipToAddress a mago:Field ;
+    mago:columnName "ShipToAddress" ;
+    mago:description "N/A" .
+
+contacts:Contacts_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "N/A" .
+
+contacts:Contacts_DiscountFormula a mago:Field ;
+    mago:columnName "DiscountFormula" ;
+    mago:description "i.e. 50+20 in this case 50 is stored in Discount1 field and 20 in Discount2 field." .
+
+contacts:Contacts_Category a mago:Field ;
+    mago:columnName "Category" ;
+    mago:externalReference  customerscategories:CustomersCategories ;
+    mago:description "N/A" .
+
+contacts:Contacts_ContactOrigin a mago:Field ;
+    mago:columnName "ContactOrigin" ;
+    mago:description "A code indicating the origin of the contact" .
+
+contacts:Contacts_ContactSpecification a mago:Field ;
+    mago:columnName "ContactSpecification" ;
+    mago:description "A code indicating the specification of contact origin" .
+
+
+contacts:Contacts_DBTPeople a mago:DBTSlaveBuffered ;
+    mago:namespace "erp.contacts.documents.Contacts.People" ;
+    mago:hasField
+       contacts:People_Contact ,
+       contacts:People_Line ,
+       contacts:People_TitleCode ,
+       contacts:People_Name ,
+       contacts:People_Telephone1 ,
+       contacts:People_Telephone2 ,
+       contacts:People_Telex ,
+       contacts:People_Fax ,
+       contacts:People_EMail ,
+       contacts:People_WorkingPosition ,
+       contacts:People_Notes ,
+       contacts:People_LastName ,
+       contacts:People_MailSendingType ,
+       contacts:People_Branch .
+
+contacts:People_Contact a mago:Field ;
+    mago:columnName "Contact" ;
+    mago:description "Code of the Contact" .
+
+contacts:People_Line a mago:Field ;
+    mago:columnName "Line" ;
+    mago:description "Progressive Number of the Person" .
+
+contacts:People_TitleCode a mago:Field ;
+    mago:columnName "TitleCode" ;
+    mago:externalReference  titles:Titles ;
+    mago:description "Title Code of the Person" .
+
+contacts:People_Name a mago:Field ;
+    mago:columnName "Name" ;
+    mago:description "Name of the Person" .
+
+contacts:People_Telephone1 a mago:Field ;
+    mago:columnName "Telephone1" ;
+    mago:description "First Telephone Number of the Person" .
+
+contacts:People_Telephone2 a mago:Field ;
+    mago:columnName "Telephone2" ;
+    mago:description "Second Telephone Number of the Person" .
+
+contacts:People_Telex a mago:Field ;
+    mago:columnName "Telex" ;
+    mago:description "Telex Number of the Person" .
+
+contacts:People_Fax a mago:Field ;
+    mago:columnName "Fax" ;
+    mago:description "Fax Number of the Person" .
+
+contacts:People_EMail a mago:Field ;
+    mago:columnName "EMail" ;
+    mago:description "E-mail address of the Person" .
+
+contacts:People_WorkingPosition a mago:Field ;
+    mago:columnName "WorkingPosition" ;
+    mago:description "Position of the Person" .
+
+contacts:People_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "Notes of the Person" .
+
+contacts:People_LastName a mago:Field ;
+    mago:columnName "LastName" ;
+    mago:description "Last Name of the Person" .
+
+contacts:People_MailSendingType a mago:Field ;
+    mago:columnName "MailSendingType" ;
+    mago:description "N/A" .
+
+contacts:People_Branch a mago:Field ;
+    mago:columnName "Branch" ;
+    mago:description "N/A" .
+
+contacts:Contacts_DBTBranches a mago:DBTSlaveBuffered ;
+    mago:namespace "erp.contacts.documents.Contacts.Branches" ;
+    mago:hasField
+       contacts:Branches_Contact ,
+       contacts:Branches_Branch ,
+       contacts:Branches_CompanyName ,
+       contacts:Branches_Address ,
+       contacts:Branches_ZIPCode ,
+       contacts:Branches_City ,
+       contacts:Branches_County ,
+       contacts:Branches_Country ,
+       contacts:Branches_ISOCountryCode ,
+       contacts:Branches_TaxIdNumber ,
+       contacts:Branches_FiscalCode ,
+       contacts:Branches_Telephone1 ,
+       contacts:Branches_Telephone2 ,
+       contacts:Branches_Telex ,
+       contacts:Branches_Fax ,
+       contacts:Branches_ContactPerson ,
+       contacts:Branches_Internet ,
+       contacts:Branches_EMail ,
+       contacts:Branches_Notes .
+
+contacts:Branches_Contact a mago:Field ;
+    mago:columnName "Contact" ;
+    mago:description "From master table" .
+
+contacts:Branches_Branch a mago:Field ;
+    mago:columnName "Branch" ;
+    mago:description "N/A" .
+
+contacts:Branches_CompanyName a mago:Field ;
+    mago:columnName "CompanyName" ;
+    mago:description "N/A" .
+
+contacts:Branches_Address a mago:Field ;
+    mago:columnName "Address" ;
+    mago:description "N/A" .
+
+contacts:Branches_ZIPCode a mago:Field ;
+    mago:columnName "ZIPCode" ;
+    mago:description "N/A" .
+
+contacts:Branches_City a mago:Field ;
+    mago:columnName "City" ;
+    mago:description "N/A" .
+
+contacts:Branches_County a mago:Field ;
+    mago:columnName "County" ;
+    mago:description "N/A" .
+
+contacts:Branches_Country a mago:Field ;
+    mago:columnName "Country" ;
+    mago:description "N/A" .
+
+contacts:Branches_ISOCountryCode a mago:Field ;
+    mago:columnName "ISOCountryCode" ;
+    mago:externalReference  isocountrycodes:ISOCountryCodes ;
+    mago:description "N/A" .
+
+contacts:Branches_TaxIdNumber a mago:Field ;
+    mago:columnName "TaxIdNumber" ;
+    mago:description "N/A" .
+
+contacts:Branches_FiscalCode a mago:Field ;
+    mago:columnName "FiscalCode" ;
+    mago:description "N/A" .
+
+contacts:Branches_Telephone1 a mago:Field ;
+    mago:columnName "Telephone1" ;
+    mago:description "N/A" .
+
+contacts:Branches_Telephone2 a mago:Field ;
+    mago:columnName "Telephone2" ;
+    mago:description "N/A" .
+
+contacts:Branches_Telex a mago:Field ;
+    mago:columnName "Telex" ;
+    mago:description "N/A" .
+
+contacts:Branches_Fax a mago:Field ;
+    mago:columnName "Fax" ;
+    mago:description "N/A" .
+
+contacts:Branches_ContactPerson a mago:Field ;
+    mago:columnName "ContactPerson" ;
+    mago:description "N/A" .
+
+contacts:Branches_Internet a mago:Field ;
+    mago:columnName "Internet" ;
+    mago:description "N/A" .
+
+contacts:Branches_EMail a mago:Field ;
+    mago:columnName "EMail" ;
+    mago:description "N/A" .
+
+contacts:Branches_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "N/A" .
+
+contacts:Contacts_DBTNotes a mago:DBTSlaveBuffered ;
+    mago:namespace "erp.contacts.documents.Contacts.Notes" ;
+    mago:hasField
+       contacts:Notes_Contact ,
+       contacts:Notes_Line ,
+       contacts:Notes_Notes  .
+
+contacts:Notes_Contact a mago:Field ;
+    mago:columnName "Contact" ;
+    mago:description "N/A" .
+
+contacts:Notes_Line a mago:Field ;
+    mago:columnName "Line" ;
+    mago:description "N/A" .
+
+contacts:Notes_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "Is the line of note which will be printed in the Form or shown in the documents." .
+
+

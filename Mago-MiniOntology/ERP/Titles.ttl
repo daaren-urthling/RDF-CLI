@@ -1,0 +1,36 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix titles:  <https://www.microarea.it/ontology/titles#> .
+
+<https://www.microarea.it/ontology/titles>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+titles:Titles a mago:Document ;
+    mago:namespace "ERP.Company.Documents.Titles" ;
+    mago:description "Titles" ;
+    mago:hasDBT
+        titles:Titles_Titles .
+
+titles:Titles_Titles a mago:DBTMaster ;
+    mago:namespace "ERP.Company.Documents.Titles.Titles" ;
+    mago:hasField
+       titles:Titles_TitleCode ,
+       titles:Titles_Description .
+
+titles:Titles_TitleCode a mago:Field ;
+    mago:columnName "TitleCode" ;
+    mago:description "N/A" .
+
+titles:Titles_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "N/A" .
+

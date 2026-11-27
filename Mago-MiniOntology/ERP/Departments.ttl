@@ -1,0 +1,46 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix departments:  <https://www.microarea.it/ontology/departments#> .
+
+<https://www.microarea.it/ontology/departments>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+departments:Departments a mago:Document ;
+    mago:namespace "ERP.Items.Documents.Departments" ;
+    mago:description "Departments" ;
+    mago:hasDBT
+        departments:Departments_Departments .
+
+departments:Departments_Departments a mago:DBTMaster ;
+    mago:namespace "ERP.Items.Documents.Departments.Departments" ;
+    mago:hasField
+       departments:Departments_Department ,
+       departments:Departments_Description ,
+       departments:Departments_Notes ,
+       departments:Departments_Disabled .
+
+departments:Departments_Department a mago:Field ;
+    mago:columnName "Department" ;
+    mago:description "The univocal code which identifies the department." .
+
+departments:Departments_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "Department description." .
+
+departments:Departments_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "Descriptive text. It can be manually entered by the user." .
+
+departments:Departments_Disabled a mago:Field ;
+    mago:columnName "Disabled" ;
+    mago:description "It indicates if the department is disabled." .
+

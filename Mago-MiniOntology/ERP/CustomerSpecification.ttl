@@ -1,0 +1,36 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix customerspecification:  <https://www.microarea.it/ontology/customerspecification#> .
+
+<https://www.microarea.it/ontology/customerspecification>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+customerspecification:CustomerSpecification a mago:Document ;
+    mago:namespace "ERP.CustomersSuppliers.Documents.CustomerSpecification" ;
+    mago:description "Customer Specification" ;
+    mago:hasDBT
+        customerspecification:CustomerSpecification_DBTCustomerSpecification .
+
+customerspecification:CustomerSpecification_DBTCustomerSpecification a mago:DBTMaster ;
+    mago:namespace "ERP.CustomersSuppliers.Documents.CustomerSpecification.CustomerSpecification" ;
+    mago:hasField
+       customerspecification:CustomerSpecification_CustomerSpecification ,
+       customerspecification:CustomerSpecification_Description .
+
+customerspecification:CustomerSpecification_CustomerSpecification a mago:Field ;
+    mago:columnName "CustomerSpecification" ;
+    mago:description "Code of the Customer specification" .
+
+customerspecification:CustomerSpecification_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "Description of the Customer specification" .
+

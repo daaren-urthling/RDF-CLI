@@ -1,0 +1,56 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix counties:  <https://www.microarea.it/ontology/counties#> .
+
+<https://www.microarea.it/ontology/counties>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+counties:Counties a mago:Document ;
+    mago:namespace "ERP.Company.Documents.Counties" ;
+    mago:description "Counties" ;
+    mago:hasDBT
+        counties:Counties_Counties .
+
+counties:Counties_Counties a mago:DBTMaster ;
+    mago:namespace "ERP.Company.Documents.Counties.Counties" ;
+    mago:hasField
+       counties:Counties_ISOCountryCode ,
+       counties:Counties_County ,
+       counties:Counties_Description ,
+       counties:Counties_Region ,
+       counties:Counties_CountyNo ,
+       counties:Counties_Disabled .
+
+counties:Counties_ISOCountryCode a mago:Field ;
+    mago:columnName "ISOCountryCode" ;
+    mago:description "N/A" .
+
+counties:Counties_County a mago:Field ;
+    mago:columnName "County" ;
+    mago:description "N/A" .
+
+counties:Counties_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "N/A" .
+
+counties:Counties_Region a mago:Field ;
+    mago:columnName "Region" ;
+    mago:description "N/A" .
+
+counties:Counties_CountyNo a mago:Field ;
+    mago:columnName "CountyNo" ;
+    mago:description "N/A" .
+
+counties:Counties_Disabled a mago:Field ;
+    mago:columnName "Disabled" ;
+    mago:description "N/A" .
+

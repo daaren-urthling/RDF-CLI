@@ -1,0 +1,46 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix supplierscategories:  <https://www.microarea.it/ontology/supplierscategories#> .
+
+<https://www.microarea.it/ontology/supplierscategories>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+supplierscategories:SuppliersCategories a mago:Document ;
+    mago:namespace "ERP.CustomersSuppliers.Documents.SuppliersCategories" ;
+    mago:description "Supplier Categories Master Data" ;
+    mago:hasDBT
+        supplierscategories:SuppliersCategories_SuppliersCategories .
+
+supplierscategories:SuppliersCategories_SuppliersCategories a mago:DBTMaster ;
+    mago:namespace "ERP.CustomersSuppliers.Documents.SuppliersCategories.SuppliersCategories" ;
+    mago:hasField
+       supplierscategories:SuppliersCategories_Category ,
+       supplierscategories:SuppliersCategories_Description ,
+       supplierscategories:SuppliersCategories_Notes ,
+       supplierscategories:SuppliersCategories_Disabled .
+
+supplierscategories:SuppliersCategories_Category a mago:Field ;
+    mago:columnName "Category" ;
+    mago:description "It is used in MA_CustSuppSupplierOptions table." .
+
+supplierscategories:SuppliersCategories_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "N/A" .
+
+supplierscategories:SuppliersCategories_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "N/A" .
+
+supplierscategories:SuppliersCategories_Disabled a mago:Field ;
+    mago:columnName "Disabled" ;
+    mago:description "N/A" .
+

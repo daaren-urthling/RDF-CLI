@@ -1,0 +1,36 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix contactorigin:  <https://www.microarea.it/ontology/contactorigin#> .
+
+<https://www.microarea.it/ontology/contactorigin>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+contactorigin:ContactOrigin a mago:Document ;
+    mago:namespace "ERP.Contacts.Documents.ContactOrigin" ;
+    mago:description "Contact Origin" ;
+    mago:hasDBT
+        contactorigin:ContactOrigin_DBTContactOrigin .
+
+contactorigin:ContactOrigin_DBTContactOrigin a mago:DBTMaster ;
+    mago:namespace "ERP.Contacts.Documents.ContactOrigin" ;
+    mago:hasField
+       contactorigin:ContactOrigin_ContactOrigin ,
+       contactorigin:ContactOrigin_Description .
+
+contactorigin:ContactOrigin_ContactOrigin a mago:Field ;
+    mago:columnName "ContactOrigin" ;
+    mago:description "Code of the contact origin" .
+
+contactorigin:ContactOrigin_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "Description of the contact origin" .
+

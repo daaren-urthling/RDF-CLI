@@ -1,0 +1,36 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix supplierclassification:  <https://www.microarea.it/ontology/supplierclassification#> .
+
+<https://www.microarea.it/ontology/supplierclassification>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+supplierclassification:SupplierClassification a mago:Document ;
+    mago:namespace "ERP.CustomersSuppliers.Documents.SupplierClassification" ;
+    mago:description "Supplier Classification" ;
+    mago:hasDBT
+        supplierclassification:SupplierClassification_DBTSupplierClassification .
+
+supplierclassification:SupplierClassification_DBTSupplierClassification a mago:DBTMaster ;
+    mago:namespace "ERP.CustomersSuppliers.Documents.SupplierClassification.SupplierClassification" ;
+    mago:hasField
+       supplierclassification:SupplierClassification_SupplierClassification ,
+       supplierclassification:SupplierClassification_Description .
+
+supplierclassification:SupplierClassification_SupplierClassification a mago:Field ;
+    mago:columnName "SupplierClassification" ;
+    mago:description "Code of the supplier classification" .
+
+supplierclassification:SupplierClassification_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "Description of the supplier classification" .
+

@@ -1,0 +1,51 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix customerscategories:  <https://www.microarea.it/ontology/customerscategories#> .
+
+<https://www.microarea.it/ontology/customerscategories>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+customerscategories:CustomersCategories a mago:Document ;
+    mago:namespace "ERP.CustomersSuppliers.Documents.CustomersCategories" ;
+    mago:description "Customer Categories Master Data" ;
+    mago:hasDBT
+        customerscategories:CustomersCategories_CustomersCategories .
+
+customerscategories:CustomersCategories_CustomersCategories a mago:DBTMaster ;
+    mago:namespace "ERP.CustomersSuppliers.Documents.CustomersCategories.CustomersCategories" ;
+    mago:hasField
+       customerscategories:CustomersCategories_Category ,
+       customerscategories:CustomersCategories_Description ,
+       customerscategories:CustomersCategories_Notes ,
+       customerscategories:CustomersCategories_Pricelist ,
+       customerscategories:CustomersCategories_Disabled .
+
+customerscategories:CustomersCategories_Category a mago:Field ;
+    mago:columnName "Category" ;
+    mago:description "It is used in MA_CustSuppCustomerOptions table." .
+
+customerscategories:CustomersCategories_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "N/A" .
+
+customerscategories:CustomersCategories_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "N/A" .
+
+customerscategories:CustomersCategories_Pricelist a mago:Field ;
+    mago:columnName "Pricelist" ;
+    mago:description "N/A" .
+
+customerscategories:CustomersCategories_Disabled a mago:Field ;
+    mago:columnName "Disabled" ;
+    mago:description "N/A" .
+

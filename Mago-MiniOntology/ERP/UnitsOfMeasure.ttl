@@ -1,0 +1,96 @@
+
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix mago: <https://www.microarea.it/ontology#> .
+
+
+@prefix unitsofmeasure:  <https://www.microarea.it/ontology/unitsofmeasure#> .
+
+<https://www.microarea.it/ontology/unitsofmeasure>
+    a owl:Ontology ;
+    owl:imports <https://www.microarea.it/ontology/core> .
+
+unitsofmeasure:UnitsOfMeasure a mago:Document ;
+    mago:namespace "ERP.Items.Documents.UnitsOfMeasure" ;
+    mago:description "General UoMs" ;
+    mago:hasDBT
+        unitsofmeasure:UnitsOfMeasure_UnitsOfMeasure ,
+       unitsofmeasure:UnitsOfMeasure_ComparableUoM  .
+
+unitsofmeasure:UnitsOfMeasure_UnitsOfMeasure a mago:DBTMaster ;
+    mago:namespace "ERP.Items.Documents.UnitsOfMeasure.UnitsOfMeasure" ;
+    mago:hasField
+       unitsofmeasure:UnitsOfMeasure_BaseUoM ,
+       unitsofmeasure:UnitsOfMeasure_Description ,
+       unitsofmeasure:UnitsOfMeasure_Symbol ,
+       unitsofmeasure:UnitsOfMeasure_Notes ,
+       unitsofmeasure:UnitsOfMeasure_BarcodeSegment ,
+       unitsofmeasure:UnitsOfMeasure_Disabled ,
+       unitsofmeasure:UnitsOfMeasure_NoOfDecimals .
+
+unitsofmeasure:UnitsOfMeasure_BaseUoM a mago:Field ;
+    mago:columnName "BaseUoM" ;
+    mago:description "The univocal code which identifies the unit of measure." .
+
+unitsofmeasure:UnitsOfMeasure_Description a mago:Field ;
+    mago:columnName "Description" ;
+    mago:description "Unit of measure description." .
+
+unitsofmeasure:UnitsOfMeasure_Symbol a mago:Field ;
+    mago:columnName "Symbol" ;
+    mago:description "Unit of measure symbol." .
+
+unitsofmeasure:UnitsOfMeasure_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "Field for notes." .
+
+unitsofmeasure:UnitsOfMeasure_BarcodeSegment a mago:Field ;
+    mago:columnName "BarcodeSegment" ;
+    mago:description "Unit of measure barcode segment." .
+
+unitsofmeasure:UnitsOfMeasure_Disabled a mago:Field ;
+    mago:columnName "Disabled" ;
+    mago:description "N/A" .
+
+unitsofmeasure:UnitsOfMeasure_NoOfDecimals a mago:Field ;
+    mago:columnName "NoOfDecimals" ;
+    mago:description "N/A" .
+
+
+unitsofmeasure:UnitsOfMeasure_ComparableUoM a mago:DBTSlaveBuffered ;
+    mago:namespace "ERP.Items.Documents.UnitsOfMeasure.ComparableUoM" ;
+    mago:hasField
+       unitsofmeasure:ComparableUoM_BaseUoM ,
+       unitsofmeasure:ComparableUoM_ComparableUoM ,
+       unitsofmeasure:ComparableUoM_NoOfPacksCompUoM ,
+       unitsofmeasure:ComparableUoM_BaseUoMQty ,
+       unitsofmeasure:ComparableUoM_CompUoMQty ,
+       unitsofmeasure:ComparableUoM_Notes .
+
+unitsofmeasure:ComparableUoM_BaseUoM a mago:Field ;
+    mago:columnName "BaseUoM" ;
+    mago:description "Unit of measure code. It links this table with the MA_UnitOfMeasure table." .
+
+unitsofmeasure:ComparableUoM_ComparableUoM a mago:Field ;
+    mago:columnName "ComparableUoM" ;
+    mago:description "Comparable unit of measure." .
+
+unitsofmeasure:ComparableUoM_NoOfPacksCompUoM a mago:Field ;
+    mago:columnName "NoOfPacksCompUoM" ;
+    mago:description "Number of packs of comparable unit of measure." .
+
+unitsofmeasure:ComparableUoM_BaseUoMQty a mago:Field ;
+    mago:columnName "BaseUoMQty" ;
+    mago:description "Quantity of base unit of measure." .
+
+unitsofmeasure:ComparableUoM_CompUoMQty a mago:Field ;
+    mago:columnName "CompUoMQty" ;
+    mago:description "Quantity of comparable unit of measure." .
+
+unitsofmeasure:ComparableUoM_Notes a mago:Field ;
+    mago:columnName "Notes" ;
+    mago:description "Descriptive text. It can be manually entered by the user." .
