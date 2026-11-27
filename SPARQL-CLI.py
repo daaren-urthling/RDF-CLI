@@ -8,6 +8,8 @@ EXCLUDED_TTL_FILES = {
     "_RDFStudioGlobalSubjects.ttl",
 }
 
+ONTOLOGY_BASE = "https://www.microarea.it/ontology/"
+
 def get_ontology_files(folder: Path):
     return [
         file
@@ -117,6 +119,7 @@ def check_ontology(folder: Path, graph: Graph):
 
     warnings += check_duplicate_triples(folder)
     errors += check_disjoint_types(graph)
+    warnings += check_undeclared_objects(graph)
 
     print("-" * 60)
 
@@ -227,6 +230,57 @@ def check_disjoint_types(graph: Graph) -> int:
     print()
 
     return errors
+
+def check_undeclared_objects(graph: Graph) -> int:
+    """Check internal URI objects that are never declared as subjects."""
+
+    print("Checking undeclared objects...")
+
+    warnings = 0
+
+    subjects = set(graph.subjects())
+
+    ontologies = set(
+            graph.subjects(RDF.type, OWL.Ontology)
+        )
+
+    for obj in set(graph.objects()):
+
+        if not isinstance(obj, URIRef):
+            continue
+
+        uri = str(obj)
+
+        # Ignore external resources
+        if not uri.startswith(ONTOLOGY_BASE):
+            continue
+
+        # Ignore namespace URIs
+        if uri.endswith("#"):
+            continue
+            
+        # Ignore ontology URIs used, for example, by owl:imports
+        if obj in ontologies:
+            continue
+
+        # Resource has a declaration
+        if obj in subjects:
+            continue
+
+        print()
+        print("WARNING: Undeclared object")
+        print(
+            f"  Object : {format_value(graph, obj)}"
+        )
+
+        warnings += 1
+
+    if warnings == 0:
+        print("  OK")
+
+    print()
+
+    return warnings
 
 def print_prefixes(graph: Graph):
     """Print all namespaces known by the graph."""
