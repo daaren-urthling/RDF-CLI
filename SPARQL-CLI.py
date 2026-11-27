@@ -4,6 +4,8 @@ import argparse
 from pathlib import Path
 from rdflib import Graph, URIRef
 
+from ontology_checker import OntologyChecker
+
 EXCLUDED_TTL_FILES = {
     "_RDFStudioGlobalSubjects.ttl",
 }
@@ -106,182 +108,6 @@ from pathlib import Path
 
 from rdflib import Graph, RDF, OWL
 
-
-def check_ontology(folder: Path, graph: Graph):
-    """Run ontology consistency checks."""
-
-    print()
-    print("Checking ontology...")
-    print()
-
-    errors = 0
-    warnings = 0
-
-    warnings += check_duplicate_triples(folder)
-    errors += check_disjoint_types(graph)
-    warnings += check_undeclared_objects(graph)
-
-    print("-" * 60)
-
-    if errors == 0 and warnings == 0:
-        print("Check completed: no issues found.")
-    else:
-        print(
-            f"Check completed: "
-            f"{errors} error(s), {warnings} warning(s)."
-        )
-
-    print()
-
-
-def check_duplicate_triples(folder: Path) -> int:
-    """Check for triples defined in more than one TTL file."""
-
-    print("Checking duplicate triples...")
-
-    warnings = 0
-    seen = {}
-
-    for file in get_ontology_files(folder):
-        temp_graph = Graph()
-
-        try:
-            temp_graph.parse(file, format="turtle")
-        except Exception as exc:
-            print(f"ERROR: Unable to parse {file}")
-            print(f"       {exc}")
-            continue
-
-        for triple in temp_graph:
-            if triple in seen:
-                subject, predicate, obj = triple
-
-                print()
-                print("WARNING: Duplicate triple")
-                print(f"  Subject   : {format_value(temp_graph, subject)}")
-                print(f"  Predicate : {format_value(temp_graph, predicate)}")
-                print(f"  Object    : {format_value(temp_graph, obj)}")
-                print(f"  File      : {file}")
-                print(f"  Already in: {seen[triple]}")
-
-                warnings += 1
-
-            else:
-                seen[triple] = file
-
-    if warnings == 0:
-        print("  OK")
-
-    print()
-
-    return warnings
-
-
-def check_disjoint_types(graph: Graph) -> int:
-    """Check resources having types declared as owl:disjointWith."""
-
-    print("Checking disjoint types...")
-
-    errors = 0
-
-    # Build a set of disjoint class pairs.
-    # Store both directions because owl:disjointWith is symmetric.
-    disjoint = set()
-
-    for class1, _, class2 in graph.triples(
-        (None, OWL.disjointWith, None)
-    ):
-        disjoint.add((class1, class2))
-        disjoint.add((class2, class1))
-
-    # Check the rdf:type values of every resource.
-    for subject in set(graph.subjects(RDF.type, None)):
-        types = set(graph.objects(subject, RDF.type))
-
-        reported = set()
-
-        for type1 in types:
-            for type2 in types:
-                if type1 == type2:
-                    continue
-
-                if (type1, type2) not in disjoint:
-                    continue
-
-                # Avoid reporting A/B and B/A twice.
-                pair = frozenset((type1, type2))
-
-                if pair in reported:
-                    continue
-
-                reported.add(pair)
-
-                print()
-                print("ERROR: Disjoint types")
-                print(f"  Resource : {format_value(graph, subject)}")
-                print(f"  Type     : {format_value(graph, type1)}")
-                print(f"  Type     : {format_value(graph, type2)}")
-
-                errors += 1
-
-    if errors == 0:
-        print("  OK")
-
-    print()
-
-    return errors
-
-def check_undeclared_objects(graph: Graph) -> int:
-    """Check internal URI objects that are never declared as subjects."""
-
-    print("Checking undeclared objects...")
-
-    warnings = 0
-
-    subjects = set(graph.subjects())
-
-    ontologies = set(
-            graph.subjects(RDF.type, OWL.Ontology)
-        )
-
-    for obj in set(graph.objects()):
-
-        if not isinstance(obj, URIRef):
-            continue
-
-        uri = str(obj)
-
-        # Ignore external resources
-        if not uri.startswith(ONTOLOGY_BASE):
-            continue
-
-        # Ignore namespace URIs
-        if uri.endswith("#"):
-            continue
-            
-        # Ignore ontology URIs used, for example, by owl:imports
-        if obj in ontologies:
-            continue
-
-        # Resource has a declaration
-        if obj in subjects:
-            continue
-
-        print()
-        print("WARNING: Undeclared object")
-        print(
-            f"  Object : {format_value(graph, obj)}"
-        )
-
-        warnings += 1
-
-    if warnings == 0:
-        print("  OK")
-
-    print()
-
-    return warnings
-
 def print_prefixes(graph: Graph):
     """Print all namespaces known by the graph."""
 
@@ -379,7 +205,7 @@ def main():
                 continue
 
             if command == "/check":
-                check_ontology(args.folder, graph)
+                OntologyChecker(args.folder, graph).check()
                 continue
 
             if command == "/reload":
