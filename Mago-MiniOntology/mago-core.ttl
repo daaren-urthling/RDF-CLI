@@ -74,3 +74,8 @@ mago:Document owl:disjointWith mago:Field .
 mago:DBTMaster        owl:disjointWith mago:Field .
 mago:DBTSlave         owl:disjointWith mago:Field .
 mago:DBTSlaveBuffered owl:disjointWith mago:Field .
+
+# Inference
+
+mago:hasDocument a owl:ObjectProperty ;
+    owl:inverseOf mago:hasDBT .

@@ -11,9 +11,10 @@ class OntologyChecker:
         "_RDFStudioGlobalSubjects.ttl",
     }
 
-    def __init__(self, folder: Path, graph: Graph):
+    def __init__(self, folder: Path, source_graph: Graph, inferred_graph: Graph):
         self.folder = folder
-        self.graph = graph
+        self.inferred_graph = inferred_graph
+        self.source_graph = source_graph
 
     def check(self):
         """Run all ontology checks."""
@@ -25,9 +26,9 @@ class OntologyChecker:
         errors = 0
         warnings = 0
 
-        warnings += self.check_duplicate_triples()
-        errors += self.check_disjoint_types()
-        warnings += self.check_dangling_references()
+        warnings += self.check_duplicate_triples(self.source_graph)
+        errors += self.check_disjoint_types(self.inferred_graph)
+        warnings += self.check_dangling_references(self.source_graph)
 
         print("-" * 60)
 
@@ -41,7 +42,7 @@ class OntologyChecker:
 
         print()
 
-    def check_duplicate_triples(self) -> int:
+    def check_duplicate_triples(self, graph: Graph) -> int:
         """Check triples declared in more than one TTL file."""
 
         print("Checking duplicate triples...")
@@ -86,7 +87,7 @@ class OntologyChecker:
 
         return warnings
 
-    def check_disjoint_types(self) -> int:
+    def check_disjoint_types(self, graph: Graph) -> int:
         """Check resources explicitly assigned to disjoint classes."""
 
         print("Checking disjoint types...")
@@ -94,16 +95,16 @@ class OntologyChecker:
         errors = 0
         disjoint = set()
 
-        for class1, _, class2 in self.graph.triples(
+        for class1, _, class2 in graph.triples(
             (None, OWL.disjointWith, None)
         ):
             disjoint.add((class1, class2))
             disjoint.add((class2, class1))
 
-        for subject in set(self.graph.subjects(RDF.type, None)):
+        for subject in set(graph.subjects(RDF.type, None)):
 
             types = set(
-                self.graph.objects(subject, RDF.type)
+                graph.objects(subject, RDF.type)
             )
 
             reported = set()
@@ -139,20 +140,20 @@ class OntologyChecker:
 
         return errors
 
-    def check_dangling_references(self) -> int:
+    def check_dangling_references(self, graph: Graph) -> int:
         """Check internal URI objects that are not declared."""
 
         print("Checking dangling references...")
 
         warnings = 0
 
-        subjects = set(self.graph.subjects())
+        subjects = set(graph.subjects())
 
         ontologies = set(
-            self.graph.subjects(RDF.type, OWL.Ontology)
+            graph.subjects(RDF.type, OWL.Ontology)
         )
 
-        for obj in set(self.graph.objects()):
+        for obj in set(graph.objects()):
 
             if not isinstance(obj, URIRef):
                 continue
@@ -205,7 +206,7 @@ class OntologyChecker:
 
         if isinstance(value, URIRef):
             try:
-                return self.graph.namespace_manager.normalizeUri(value)
+                return self.inferred_graph.namespace_manager.normalizeUri(value)
             except Exception:
                 pass
 

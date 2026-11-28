@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 from rdflib import Graph, URIRef
+from owlrl import DeductiveClosure, OWLRL_Semantics
 
 from ontology_checker import OntologyChecker
 
@@ -19,10 +20,10 @@ def get_ontology_files(folder: Path):
         if file.name not in EXCLUDED_TTL_FILES
     ]
 
-def load_ontology(folder: Path) -> Graph:
+def load_ontology(folder: Path) -> tuple [ Graph, Graph ]:
     """Load all Turtle files found recursively in the ontology folder."""
 
-    graph = Graph()
+    source_graph = Graph()
 
     ttl_files = get_ontology_files(folder);
 
@@ -31,11 +32,21 @@ def load_ontology(folder: Path) -> Graph:
 
     for file in ttl_files:
         try:
-            graph.parse(file, format="turtle")
+            source_graph.parse(file, format="turtle")
         except Exception as exc:
             print(f"Error loading {file}: {exc}")
 
-    return graph
+    inferred_graph = Graph()
+
+    for prefix, namespace in source_graph.namespaces():
+        inferred_graph.bind(prefix, namespace)
+
+    for triple in source_graph:
+        inferred_graph.add(triple)
+
+    DeductiveClosure(OWLRL_Semantics).expand(inferred_graph)
+
+    return source_graph, inferred_graph 
 
 def load_query(filename: str) -> str | None:
     """Load a SPARQL query from a file."""
@@ -104,10 +115,6 @@ def run_query(graph: Graph, query: str):
 
     print(f"\n{count} result(s)\n")
 
-from pathlib import Path
-
-from rdflib import Graph, RDF, OWL
-
 def print_prefixes(graph: Graph):
     """Print all namespaces known by the graph."""
 
@@ -138,7 +145,7 @@ def print_help():
     print("  /quit             Exit")
     print()
 
-def print_banner(folder: Path, graph: Graph):
+def print_banner(folder: Path, source_graph: Graph, inferred_graph: Graph):
     """Print CLI information."""
 
     print()
@@ -146,7 +153,7 @@ def print_banner(folder: Path, graph: Graph):
     print(" SPARQL CLI")
     print("=" * 60)
     print(f" Ontology : {folder.resolve()}")
-    print(f" Triples  : {len(graph):,}")
+    print(f" Triples  : {len(inferred_graph):,} (inferred {len(inferred_graph) - len(source_graph):,})")
     print("=" * 60)
     print()
 
@@ -166,9 +173,9 @@ def main():
     if not args.folder.is_dir():
         parser.error(f"Folder does not exist: {args.folder}")
 
-    graph = load_ontology(args.folder)
+    source_graph, inferred_graph = load_ontology(args.folder)
 
-    print_banner(args.folder, graph)
+    print_banner(args.folder, source_graph, inferred_graph)
 
     buffer: list[str] = []
     last_query: str | None = None
@@ -201,19 +208,19 @@ def main():
                 continue            
             
             if command == "/prefixes":
-                print_prefixes(graph)
+                print_prefixes(inferred_graph)
                 continue
 
             if command == "/check":
-                OntologyChecker(args.folder, graph).check()
+                OntologyChecker(args.folder, source_graph, inferred_graph).check()
                 continue
 
             if command == "/reload":
                 print("Reloading ontology...")
 
-                graph = load_ontology(args.folder)
+                source_graph, inferred_graph = load_ontology(args.folder)
 
-                print(f"Ontology reloaded: {len(graph):,} triples.")
+                print(f"Ontology reloaded: {len(inferred_graph):,} triples ({len(inferred_graph) - len(source_graph):,} inferred).")
                 continue
 
             # /load <file.rq>
@@ -268,7 +275,7 @@ def main():
             # contains a SPARQL error.
             last_query = query
 
-            run_query(graph, query)
+            run_query(inferred_graph, query)
 
             buffer.clear()
             continue

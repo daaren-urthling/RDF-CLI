@@ -12,6 +12,7 @@ owl:Class a <http://www.w3.org/2002/07/owl#> .
 owl:DatatypeProperty a <http://www.w3.org/2002/07/owl#> .
 owl:ObjectProperty a <http://www.w3.org/2002/07/owl#> .
 owl:disjointWith a <http://www.w3.org/2002/07/owl#> .
+owl:inverseOf a <http://www.w3.org/2002/07/owl#> .
 
 rdfs:subClassOf a <http://www.w3.org/2000/01/rdf-schema#> .
 rdfs:domain a <http://www.w3.org/2000/01/rdf-schema#> .
