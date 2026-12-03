@@ -30,6 +30,8 @@ items:Items a mago:Document ;
 
 items:Items_Items a mago:DBTMaster ;
     mago:namespace "ERP.Items.Documents.Items.Items" ;
+    mago:title "Items" ;
+    mago:description "Defines items, including identification, description, pricing, unit of measure, item type, categories, and availability information." ;
     mago:hasField
        items:Items_Item ,
        items:Items_SaleBarCode ,
@@ -101,6 +103,8 @@ items:Items_DescriptionText a mago:Field ;
 
 items:Items_GoodsData a mago:DBTSlave ;
     mago:namespace "ERP.Items.Documents.Items.GoodsData" ;
+    mago:title "Goods Data" ;
+    mago:description "Defines goods-related item data, including supplier, department, units of measure, and minimum and maximum stock levels." ; 
     mago:hasField
        items:GoodsData_Item ,
        items:GoodsData_Supplier ,
@@ -145,6 +149,8 @@ items:GoodsData_MaximumStock a mago:Field ;
 
 items:Items_AlternativeUoM a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.Items.Documents.Items.AlternativeUoM" ;
+    mago:title "Alternative UoMs" ;
+    mago:description "Defines alternative units of measure for items, including conversion quantities, packaging information, and notes." ;
     mago:hasField
        items:AlternativeUoM_Item ,
        items:AlternativeUoM_ComparableUoM ,
@@ -179,6 +185,8 @@ items:AlternativeUoM_Notes a mago:Field ;
 
 items:Items_PurchaseBarCode a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.Items.Documents.Items.PurchaseBarCode" ;
+    mago:title "Purchase Barcodes" ;
+    mago:description "Defines purchase barcodes for items, including barcode type, unit of measure, variant, default barcode, and notes." ; 
     mago:hasField
        items:PurchaseBarCode_Item ,
        items:PurchaseBarCode_BarCode ,
@@ -219,6 +227,8 @@ items:PurchaseBarCode_DefaultBarCode a mago:Field ;
 
 items:Items_Notes a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.Items.Documents.Items.Notes" ;
+    mago:title "Notes" ;
+    mago:description "Defines notes associated with items." ;
     mago:hasField
        items:Notes_Item ,
        items:Notes_Line ,

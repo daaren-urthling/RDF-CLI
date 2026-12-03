@@ -22,6 +22,8 @@ customerclassification:CustomerClassification a mago:Document ;
 
 customerclassification:CustomerClassification_DBTCustomerClassification a mago:DBTMaster ;
     mago:namespace "ERP.CustomersSuppliers.Documents.CustomerClassification.CustomerClassification" ;
+    mago:title "Customer Classification" ;
+    mago:description "Defines customer classifications used to categorize customers." ; 
     mago:hasField
        customerclassification:CustomerClassification_CustomerClassification ,
        customerclassification:CustomerClassification_Description .

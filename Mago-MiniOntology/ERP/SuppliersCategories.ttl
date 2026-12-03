@@ -22,7 +22,9 @@ supplierscategories:SuppliersCategories a mago:Document ;
 
 supplierscategories:SuppliersCategories_SuppliersCategories a mago:DBTMaster ;
     mago:namespace "ERP.CustomersSuppliers.Documents.SuppliersCategories.SuppliersCategories" ;
-    mago:hasField
+    mago:title "Supplier Categories" ;
+    mago:description "Defines supplier categories, including description and notes." ; 
+     mago:hasField
        supplierscategories:SuppliersCategories_Category ,
        supplierscategories:SuppliersCategories_Description ,
        supplierscategories:SuppliersCategories_Notes ,

@@ -22,6 +22,8 @@ customerspecification:CustomerSpecification a mago:Document ;
 
 customerspecification:CustomerSpecification_DBTCustomerSpecification a mago:DBTMaster ;
     mago:namespace "ERP.CustomersSuppliers.Documents.CustomerSpecification.CustomerSpecification" ;
+    mago:title "Customer Specification" ;
+    mago:description "Defines customer specifications used to classify or further characterize customers." ; 
     mago:hasField
        customerspecification:CustomerSpecification_CustomerSpecification ,
        customerspecification:CustomerSpecification_Description .

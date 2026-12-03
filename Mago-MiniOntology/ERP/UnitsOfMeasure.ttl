@@ -23,6 +23,8 @@ unitsofmeasure:UnitsOfMeasure a mago:Document ;
 
 unitsofmeasure:UnitsOfMeasure_UnitsOfMeasure a mago:DBTMaster ;
     mago:namespace "ERP.Items.Documents.UnitsOfMeasure.UnitsOfMeasure" ;
+    mago:title "Unit of Measure" ;
+    mago:description "Defines units of measure, including descriptions, symbols, barcode segments, decimal precision, notes, and availability status." ; 
     mago:hasField
        unitsofmeasure:UnitsOfMeasure_BaseUoM ,
        unitsofmeasure:UnitsOfMeasure_Description ,
@@ -63,6 +65,8 @@ unitsofmeasure:UnitsOfMeasure_NoOfDecimals a mago:Field ;
 
 unitsofmeasure:UnitsOfMeasure_ComparableUoM a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.Items.Documents.UnitsOfMeasure.ComparableUoM" ;
+    mago:title "Comparable Unit of Measure" ;
+    mago:description "Defines comparable units of measure, including conversion quantities, packaging information, and notes." ; 
     mago:hasField
        unitsofmeasure:ComparableUoM_BaseUoM ,
        unitsofmeasure:ComparableUoM_ComparableUoM ,

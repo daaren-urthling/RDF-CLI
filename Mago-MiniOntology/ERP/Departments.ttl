@@ -22,6 +22,8 @@ departments:Departments a mago:Document ;
 
 departments:Departments_Departments a mago:DBTMaster ;
     mago:namespace "ERP.Items.Documents.Departments.Departments" ;
+    mago:title "Departments" ;
+    mago:description "Defines item departments, including description and notes." ; 
     mago:hasField
        departments:Departments_Department ,
        departments:Departments_Description ,

@@ -22,6 +22,8 @@ supplierclassification:SupplierClassification a mago:Document ;
 
 supplierclassification:SupplierClassification_DBTSupplierClassification a mago:DBTMaster ;
     mago:namespace "ERP.CustomersSuppliers.Documents.SupplierClassification.SupplierClassification" ;
+    mago:title "Supplier Classification" ;
+    mago:description "Defines supplier classifications used to categorize suppliers." ; 
     mago:hasField
        supplierclassification:SupplierClassification_SupplierClassification ,
        supplierclassification:SupplierClassification_Description .

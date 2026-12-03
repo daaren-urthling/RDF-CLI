@@ -23,6 +23,8 @@ currencies:Currencies a mago:Document ;
 
 currencies:Currencies_Currencies a mago:DBTMaster ;
     mago:namespace "ERP.Company.Documents.Currencies.Currencies" ;
+    mago:title "Currencies" ;
+    mago:description "Defines currencies, including international codes, symbols, rounding rules, decimal precision, and EU currency classification." ;
     mago:hasField
        currencies:Currencies_Currency ,
        currencies:Currencies_Description ,
@@ -88,6 +90,8 @@ currencies:Currencies_IsEUCurrency a mago:Field ;
 
 currencies:Currencies_Fixing a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.Company.Documents.Currencies.Fixing" ;
+    mago:title "Fixing" ;
+    mago:description "Defines currency exchange rate fixings, including reference currency, date, general, sale, and purchase exchange rates." ; 
     mago:hasField
        currencies:Fixing_Currency ,
        currencies:Fixing_ReferredCurrency ,

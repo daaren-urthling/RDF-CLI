@@ -29,6 +29,8 @@ contacts:Contacts a mago:Document ;
 
 contacts:Contacts_DBTContacts a mago:DBTMaster ;
     mago:namespace "erp.contacts.documents.Contacts.Contacts" ;
+    mago:title "Contacts" ;
+    mago:description "Defines contacts, including identification, classification, address, contact, fiscal, commercial, and shipping information." ;
     mago:hasField
        contacts:Contacts_Contact ,
        contacts:Contacts_CompanyName ,
@@ -178,6 +180,8 @@ contacts:Contacts_ContactSpecification a mago:Field ;
 
 contacts:Contacts_DBTPeople a mago:DBTSlaveBuffered ;
     mago:namespace "erp.contacts.documents.Contacts.People" ;
+    mago:title "People" ;
+    mago:description "Defines people associated with contacts, including personal identification, contact details, working position, branch, and communication preferences." ;
     mago:hasField
        contacts:People_Contact ,
        contacts:People_Line ,
@@ -253,6 +257,8 @@ contacts:People_Branch a mago:Field ;
 
 contacts:Contacts_DBTBranches a mago:DBTSlaveBuffered ;
     mago:namespace "erp.contacts.documents.Contacts.Branches" ;
+    mago:title "Branches" ;
+    mago:description "Defines branches associated with contacts, including identification, address, fiscal, contact, and additional information." ; 
     mago:hasField
        contacts:Branches_Contact ,
        contacts:Branches_Branch ,
@@ -353,6 +359,8 @@ contacts:Branches_Notes a mago:Field ;
 
 contacts:Contacts_DBTNotes a mago:DBTSlaveBuffered ;
     mago:namespace "erp.contacts.documents.Contacts.Notes" ;
+    mago:title "Notes" ;
+    mago:description "Defines notes associated with contacts." ;
     mago:hasField
        contacts:Notes_Contact ,
        contacts:Notes_Line ,

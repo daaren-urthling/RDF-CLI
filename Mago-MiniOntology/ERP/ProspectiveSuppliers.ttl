@@ -29,6 +29,8 @@ prospectivesuppliers:ProspectiveSuppliers a mago:Document ;
 
 prospectivesuppliers:ProspectiveSuppliers_DBTProspectiveSuppliers a mago:DBTMaster ;
     mago:namespace "erp.contacts.documents.ProspectiveSuppliers.ProspectiveSuppliers" ;
+    mago:title "Prospective Suppliers" ;
+    mago:description "Defines prospective suppliers, including identification, classification, fiscal, address, contact, commercial, and sourcing information." ; 
     mago:hasField
        prospectivesuppliers:ProspectiveSuppliers_ProspectiveSupplier ,
        prospectivesuppliers:ProspectiveSuppliers_CompanyName ,
@@ -167,6 +169,8 @@ prospectivesuppliers:ProspectiveSuppliers_ContactSpecification a mago:Field ;
 
 prospectivesuppliers:ProspectiveSuppliers_DBTPeople a mago:DBTSlaveBuffered ;
     mago:namespace "erp.contacts.documents.ProspectiveSuppliers.People" ;
+    mago:title "People" ;
+    mago:description "Defines people associated with prospective suppliers, including personal identification, contact details, working position, branch, and notes." ; 
     mago:hasField
        prospectivesuppliers:People_ProspectiveSupplier ,
        prospectivesuppliers:People_Line ,
@@ -237,6 +241,8 @@ prospectivesuppliers:People_Branch a mago:Field ;
 
 prospectivesuppliers:ProspectiveSuppliers_DBTBranches a mago:DBTSlaveBuffered ;
     mago:namespace "erp.contacts.documents.ProspectiveSuppliers.Branches" ;
+    mago:title "Branches" ;
+    mago:description "Defines branches associated with prospective suppliers, including identification, address, fiscal, contact, and additional information." ; 
     mago:hasField
        prospectivesuppliers:Branches_ProspectiveSupplier ,
        prospectivesuppliers:Branches_Branch ,
@@ -337,6 +343,8 @@ prospectivesuppliers:Branches_Notes a mago:Field ;
 
 prospectivesuppliers:ProspectiveSuppliers_DBTNotes a mago:DBTSlaveBuffered ;
     mago:namespace "erp.contacts.documents.ProspectiveSuppliers.Notes" ;
+    mago:title "Notes" ;
+    mago:description "Defines notes associated with prospective suppliers." ; 
     mago:hasField
        prospectivesuppliers:Notes_ProspectiveSupplier ,
        prospectivesuppliers:Notes_Line ,

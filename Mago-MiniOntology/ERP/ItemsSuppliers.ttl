@@ -25,6 +25,8 @@ itemssuppliers:ItemsSuppliers a mago:Document ;
 
 itemssuppliers:ItemsSuppliers_ItemSuppliers a mago:DBTMaster ;
     mago:namespace "ERP.Items.Documents.ItemsSuppliers.ItemSuppliers" ;
+    mago:title "Item Suppliers" ;
+    mago:description "Defines supplier-specific item data, including supplier codes and descriptions, currency, pricing, discounts, minimum order quantities, and last purchase information." ; 
     mago:hasField
        itemssuppliers:ItemSuppliers_Item ,
        itemssuppliers:ItemSuppliers_Supplier ,

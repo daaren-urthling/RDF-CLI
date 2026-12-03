@@ -22,6 +22,8 @@ supplierspecification:SupplierSpecification a mago:Document ;
 
 supplierspecification:SupplierSpecification_DBTSupplierSpecification a mago:DBTMaster ;
     mago:namespace "ERP.CustomersSuppliers.Documents.SupplierSpecification.SupplierSpecification" ;
+    mago:title "Supplier Specification" ;
+    mago:description "Defines supplier specifications used to classify or further characterize suppliers." ; 
     mago:hasField
        supplierspecification:SupplierSpecification_SupplierSpecification ,
        supplierspecification:SupplierSpecification_Description .

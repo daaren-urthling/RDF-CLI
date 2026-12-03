@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 from rdflib import Graph, URIRef
 from owlrl import DeductiveClosure, OWLRL_Semantics
+import json
 
 from ontology_checker import OntologyChecker
 
@@ -12,6 +13,8 @@ EXCLUDED_TTL_FILES = {
 }
 
 ONTOLOGY_BASE = "https://www.microarea.it/ontology/"
+
+OUTPUT_FORMAT = "table"  # "table" | "json"
 
 def get_ontology_files(folder: Path):
     return [
@@ -80,21 +83,42 @@ def run_query(graph: Graph, query: str):
         print(f"\nSPARQL error: {exc}\n")
         return
 
-    print()
-
     # ASK
     if result.type == "ASK":
-        print(result.askAnswer)
-        print()
+        if OUTPUT_FORMAT == "json":
+            # print(result.serialize(format="json").decode("utf-8"))            
+            print(json.dumps({"result": bool(result.askAnswer)}, indent=2))
+        else:
+            print(f"\n{result.askAnswer}\n")
         return
 
     # CONSTRUCT / DESCRIBE
     if result.type in ("CONSTRUCT", "DESCRIBE"):
-        print(result.graph.serialize(format="turtle"))
+        if OUTPUT_FORMAT == "json":
+            # print(result.serialize(format="json").decode("utf-8"))            
+            print(result.graph.serialize(format="json-ld"))
+        else:
+            print(result.graph.serialize(format="turtle"))
         return
 
     # SELECT
     headers = [str(v) for v in result.vars]
+
+    if OUTPUT_FORMAT == "json":
+        rows = [
+            {
+                header: format_value(graph, value)
+                for header, value in zip(headers, row)
+            }
+            for row in result
+        ]
+
+        # print(result.serialize(format="json").decode("utf-8"))            
+        print(json.dumps(rows, indent=2, ensure_ascii=False))
+        return
+
+    # TABLE
+    print()
 
     header = " | ".join(headers)
 
@@ -110,7 +134,6 @@ def run_query(graph: Graph, query: str):
                 for value in row
             )
         )
-
         count += 1
 
     print(f"\n{count} result(s)\n")
@@ -136,13 +159,14 @@ def print_help():
     print("Type 'go' on a separate line to execute it.")
     print()
     print("Commands:")
-    print("  /?                Show this help")
-    print("  /check            Check ontology consistency")
-    print("  /prefixes         Show known RDF prefixes")
-    print("  /reload           Reload ontology from TTL files")    
-    print("  /load <file.rq>   Load a query from file")
-    print("  /last             Reload the last executed query")
-    print("  /quit             Exit")
+    print("  /?                     Show this help")
+    print("  /check                 Check ontology consistency")
+    print("  /prefixes              Show known RDF prefixes")
+    print("  /reload                Reload ontology from TTL files")    
+    print("  /load <file.rq>        Load a query from file")
+    print("  /last                  Reload the last executed query")
+    print("  /output [table | json] Query output format (default: table)")
+    print("  /quit                  Exit")
     print()
 
 def print_banner(folder: Path, source_graph: Graph, inferred_graph: Graph):
@@ -158,6 +182,7 @@ def print_banner(folder: Path, source_graph: Graph, inferred_graph: Graph):
     print()
 
 def main():
+    global OUTPUT_FORMAT
     parser = argparse.ArgumentParser(
         description="Simple SPARQL CLI for Turtle ontologies"
     )
@@ -201,6 +226,20 @@ def main():
             # /quit
             if command == "/quit":
                 break
+
+            # /output
+            if command == "/output":
+                if not command_args:
+                    print("Usage: /output [table | json]")
+                    continue
+
+                if command_args[0] == "json":
+                    OUTPUT_FORMAT = "json"
+                elif command_args[0] == "table":
+                    OUTPUT_FORMAT = "table"
+                else:
+                    print("Usage: /output [table | json]")
+                continue
 
             # /?
             if command == "/?":

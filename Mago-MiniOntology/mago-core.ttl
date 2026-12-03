@@ -32,6 +32,9 @@ mago:columnName a owl:DatatypeProperty ;
 mago:description a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 
+mago:title a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
 mago:hasDBT a owl:ObjectProperty ;
     rdfs:domain mago:Document ;
     rdfs:range mago:DBT .
@@ -77,5 +80,6 @@ mago:DBTSlaveBuffered owl:disjointWith mago:Field .
 
 # Inference
 
-mago:hasDocument a owl:ObjectProperty ;
-    owl:inverseOf mago:hasDBT .
+mago:isDBTOf owl:inverseOf mago:hasDBT .
+
+mago:isFieldOf owl:inverseOf mago:hasField .

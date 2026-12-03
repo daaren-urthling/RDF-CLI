@@ -22,6 +22,8 @@ titles:Titles a mago:Document ;
 
 titles:Titles_Titles a mago:DBTMaster ;
     mago:namespace "ERP.Company.Documents.Titles.Titles" ;
+    mago:title "Titles" ;
+    mago:description "Defines title codes and their descriptions." ; 
     mago:hasField
        titles:Titles_TitleCode ,
        titles:Titles_Description .

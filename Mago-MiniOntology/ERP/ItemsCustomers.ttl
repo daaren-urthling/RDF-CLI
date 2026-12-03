@@ -25,6 +25,8 @@ itemscustomers:ItemsCustomers a mago:Document ;
 
 itemscustomers:ItemsCustomers_ItemCustomers a mago:DBTMaster ;
     mago:namespace "ERP.Items.Documents.ItemsCustomers.ItemCustomers" ;
+    mago:title "Item Customers" ;
+    mago:description "Defines customer-specific item data, including customer codes and descriptions, pricing, discounts, minimum order quantities, and last sale information." ; 
     mago:hasField
        itemscustomers:ItemCustomers_Item ,
        itemscustomers:ItemCustomers_Customer ,

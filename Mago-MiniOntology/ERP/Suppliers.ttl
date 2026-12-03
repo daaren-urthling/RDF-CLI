@@ -33,7 +33,8 @@ suppliers:Suppliers a mago:Document ;
 
 suppliers:Suppliers_CustomersSuppliers a mago:DBTMaster ;
     mago:namespace "ERP.CustomersSuppliers.Documents.Suppliers.CustomersSuppliers" ;
-    mago:hasField
+    mago:title "Suppliers" ;
+    mago:description "Defines suppliers, including identification, fiscal, address, contact, payment, shipping, commercial, and classification information." ;    mago:hasField
        suppliers:CustomersSuppliers_CustSuppType ,
        suppliers:CustomersSuppliers_CustSupp ,
        suppliers:CustomersSuppliers_CompanyName ,
@@ -186,6 +187,8 @@ suppliers:CustomersSuppliers_WorkingPosition a mago:Field ;
 
 suppliers:Suppliers_NaturalPerson a mago:DBTSlave ;
     mago:namespace "ERP.CustomersSuppliers.Documents.Suppliers.NaturalPerson" ;
+    mago:title "Natural Person" ;
+    mago:description "Defines natural person details for suppliers, including name, birth date, gender, place of birth, and professional status." ; 
     mago:hasField
        suppliers:NaturalPerson_CustSuppType ,
        suppliers:NaturalPerson_CustSupp ,
@@ -235,6 +238,8 @@ suppliers:NaturalPerson_Professional a mago:Field ;
 
 suppliers:Suppliers_Options a mago:DBTSlave ;
     mago:namespace "ERP.CustomersSuppliers.Documents.Suppliers.Options" ;
+    mago:title "Options" ;
+    mago:description "Defines supplier options, including blocking status, category, classification, and specification." ; 
     mago:hasField
        suppliers:Options_CustSuppType ,
        suppliers:Options_Supplier ,
@@ -272,6 +277,8 @@ suppliers:Options_SupplierSpecification a mago:Field ;
 
 suppliers:Suppliers_OtherBranches a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.CustomersSuppliers.Documents.Suppliers.OtherBranches" ;
+    mago:title "Other Offices" ;
+    mago:description "Defines other supplier offices, including identification, address, fiscal, contact, and additional information." ; 
     mago:hasField
        suppliers:OtherBranches_CustSuppType ,
        suppliers:OtherBranches_CustSupp ,
@@ -377,6 +384,8 @@ suppliers:OtherBranches_Notes a mago:Field ;
 
 suppliers:Suppliers_People a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.CustomersSuppliers.Documents.Suppliers.People" ;
+    mago:title "People" ;
+    mago:description "Defines people associated with suppliers, including personal identification, contact details, working position, legal representative status, branch, and notes." ; 
     mago:hasField
        suppliers:People_CustSuppType ,
        suppliers:People_CustSupp ,

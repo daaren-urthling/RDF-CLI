@@ -22,6 +22,8 @@ contactorigin:ContactOrigin a mago:Document ;
 
 contactorigin:ContactOrigin_DBTContactOrigin a mago:DBTMaster ;
     mago:namespace "ERP.Contacts.Documents.ContactOrigin" ;
+    mago:title "Contact Origin" ;
+    mago:description "Defines contact origins used to classify the source or origin of contacts." ; 
     mago:hasField
        contactorigin:ContactOrigin_ContactOrigin ,
        contactorigin:ContactOrigin_Description .

@@ -22,6 +22,8 @@ counties:Counties a mago:Document ;
 
 counties:Counties_Counties a mago:DBTMaster ;
     mago:namespace "ERP.Company.Documents.Counties.Counties" ;
+    mago:title "Counties" ;
+    mago:description "Defines counties within countries, including region and county code." ;
     mago:hasField
        counties:Counties_ISOCountryCode ,
        counties:Counties_County ,

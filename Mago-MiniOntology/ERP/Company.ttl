@@ -26,6 +26,8 @@ company:Company a mago:Document ;
 
 company:Company_Company a mago:DBTMaster ;
     mago:namespace "ERP.Company.Documents.Company.Company" ;
+    mago:title "Company" ;
+    mago:description "Defines company master data, including identification, tax information, address, contact details, and country information." ;
     mago:hasField
        company:Company_CompanyId ,
        company:Company_TitleCode ,
@@ -117,6 +119,8 @@ company:Company_ISOCountryCode a mago:Field ;
 
 company:Company_Branches a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.Company.Documents.Company.Branches" ;
+    mago:title "Branch Offices" ;
+    mago:description "Defines company branch offices, including branch type, identification, address, contact, and tax information." ;
     mago:hasField
        company:Branches_CompanyId ,
        company:Branches_Branch ,
@@ -207,6 +211,8 @@ company:Branches_TaxIdNumber a mago:Field ;
 
 company:Company_People a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.Company.Documents.Company.People" ;
+    mago:title "Persons" ;
+    mago:description "Defines company persons, including personal data, birth information, domicile, and contact details." ;
     mago:hasField
        company:People_CompanyId ,
        company:People_Person ,

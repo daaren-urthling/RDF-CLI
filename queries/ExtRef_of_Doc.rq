@@ -1,0 +1,13 @@
+# returns all the fields fo the document (customers:Customers) that are
+# external references, and the document they refer to
+SELECT ?field ?target
+WHERE {
+    customers:Customers
+        mago:hasDBT ?dbt .
+
+    ?dbt
+        mago:hasField ?field .
+
+    ?field
+        mago:externalReference ?target .
+}

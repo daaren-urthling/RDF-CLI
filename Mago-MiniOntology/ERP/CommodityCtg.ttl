@@ -22,6 +22,8 @@ commodityctg:CommodityCtg a mago:Document ;
 
 commodityctg:CommodityCtg_CommodityCategories a mago:DBTMaster ;
     mago:namespace "ERP.Items.Documents.CommodityCtg.CommodityCategories" ;
+    mago:title "Commodity Categories" ;
+    mago:description "Defines commodity categories used to classify items and manage related discount formulas, notes, and perishability types." ;
     mago:hasField
        commodityctg:CommodityCategories_Category ,
        commodityctg:CommodityCategories_Description ,

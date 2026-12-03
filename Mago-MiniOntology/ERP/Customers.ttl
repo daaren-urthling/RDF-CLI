@@ -34,6 +34,8 @@ customers:Customers a mago:Document ;
 
 customers:Customers_CustomersSuppliers a mago:DBTMaster ;
     mago:namespace "ERP.CustomersSuppliers.Documents.Customers.CustomersSuppliers" ;
+    mago:title "Customers" ;
+    mago:description "Defines customers, including identification, fiscal, address, contact, payment, shipping, commercial, and classification information." ; 
     mago:hasField
        customers:CustomersSuppliers_CustSuppType ,
        customers:CustomersSuppliers_CustSupp ,
@@ -186,6 +188,8 @@ customers:CustomersSuppliers_WorkingPosition a mago:Field ;
 
 customers:Customers_NaturalPerson a mago:DBTSlave ;
     mago:namespace "ERP.CustomersSuppliers.Documents.Customers.NaturalPerson" ;
+    mago:title "Natural Person" ;
+    mago:description "Defines natural person details for customers, including name, birth date, gender, and place of birth." ; 
     mago:hasField
        customers:NaturalPerson_CustSuppType ,
        customers:NaturalPerson_CustSupp ,
@@ -230,6 +234,8 @@ customers:NaturalPerson_CountyOfBirth a mago:Field ;
 
 customers:Customers_Options a mago:DBTSlave ;
     mago:namespace "ERP.CustomersSuppliers.Documents.Customers.Options" ;
+    mago:title "Additional" ;
+    mago:description "Additional information of the Customer" ;
     mago:hasField
        customers:Options_CustSuppType ,
        customers:Options_Customer ,
@@ -289,6 +295,8 @@ customers:Options_CustomerSpecification a mago:Field ;
 
 customers:Customers_OtherBranches a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.CustomersSuppliers.Documents.Customers.OtherBranches" ;
+    mago:title "Other Offices" ;
+    mago:description "Defines other customer offices, including identification, address, fiscal, contact, and additional information." ;
     mago:hasField
        customers:OtherBranches_CustSuppType ,
        customers:OtherBranches_CustSupp ,
@@ -394,6 +402,8 @@ customers:OtherBranches_Notes a mago:Field ;
 
 customers:Customers_People a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.CustomersSuppliers.Documents.Customers.People" ;
+    mago:title "People" ;
+    mago:description "Data of contact persons associated with the customer" ;
     mago:hasField
        customers:People_CustSuppType ,
        customers:People_CustSupp ,

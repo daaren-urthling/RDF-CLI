@@ -22,6 +22,8 @@ homogeneousctg:HomogeneousCtg a mago:Document ;
 
 homogeneousctg:HomogeneousCtg_HomogeneousCategories a mago:DBTMaster ;
     mago:namespace "ERP.Items.Documents.HomogeneousCtg.HomogeneousCategories" ;
+    mago:title "Homogeneous Categories" ;
+    mago:description "Defines homogeneous item categories, including description and notes." ; 
     mago:hasField
        homogeneousctg:HomogeneousCategories_Category ,
        homogeneousctg:HomogeneousCategories_Description ,

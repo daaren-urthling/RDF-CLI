@@ -1,0 +1,65 @@
+# grounding has returned customers:People_Telephone1 as candidate field
+
+# which DBT contains the field?
+
+SELECT ?dbt
+WHERE {
+    customers:People_Telephone1
+        mago:isFieldOf ?dbt .
+}
+
+# which dbts contain the fields?
+
+SELECT ?field ?dbt
+WHERE {
+VALUES ?field {
+        customers:People_Telephone1
+        customers:CustomersSuppliers_Address
+    }
+    ?field mago:isFieldOf ?dbt .
+}
+
+# which other fields are contained in the same DBT?
+
+SELECT ?field ?column ?description
+WHERE {
+    customers:People_Telephone1
+        mago:isFieldOf ?dbt .
+
+    ?dbt
+        mago:hasField ?field .
+
+    ?field
+        mago:columnName ?column .
+
+    OPTIONAL {
+        ?field mago:description ?description .
+    }
+}
+
+
+SELECT ?namespace 
+WHERE {
+    customers:Customers_People mago:namespace ?namespace .
+}
+
+SELECT ?name
+WHERE {
+    customers:People_Telephone1 mago:columnName ?name .
+}
+
+SELECT ?dbtns ?columnName 
+WHERE {
+    customers:Customers_People mago:namespace ?dbtns .
+    customers:People_Telephone1 mago:columnName ?columnName .
+}
+
+SELECT ?dbtns ?columnName 
+WHERE {
+    customers:Customers_People mago:namespace ?dbtns .
+VALUES ?field {
+    customers:People_Telephone1 
+    customers:People_Telephone2 
+}
+    ?field mago:columnName ?columnName .
+}

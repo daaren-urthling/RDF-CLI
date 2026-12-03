@@ -22,6 +22,8 @@ customerscategories:CustomersCategories a mago:Document ;
 
 customerscategories:CustomersCategories_CustomersCategories a mago:DBTMaster ;
     mago:namespace "ERP.CustomersSuppliers.Documents.CustomersCategories.CustomersCategories" ;
+    mago:title "Customer Categories" ;
+    mago:description "Defines customer categories, including pricelist, and notes." ;
     mago:hasField
        customerscategories:CustomersCategories_Category ,
        customerscategories:CustomersCategories_Description ,

@@ -22,6 +22,8 @@ contactspecification:ContactSpecification a mago:Document ;
 
 contactspecification:ContactSpecification_DBTContactSpecification a mago:DBTMaster ;
     mago:namespace "ERP.Contacts.Documents.ContactSpecification" ;
+    mago:title "Contact Specification" ;
+    mago:description "Defines contact specifications used to classify or further characterize contacts." ;
     mago:hasField
        contactspecification:ContactSpecification_ContactSpecification ,
        contactspecification:ContactSpecification_Description .

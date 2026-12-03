@@ -22,6 +22,8 @@ itemtype:ItemType a mago:Document ;
 
 itemtype:ItemType_ItemType a mago:DBTMaster ;
     mago:namespace "ERP.Items.Documents.ItemType.ItemType" ;
+    mago:title "Item Type" ;
+    mago:description "Defines item types, including description, discount formula, and notes." ;
     mago:hasField
        itemtype:ItemType_CodeType ,
        itemtype:ItemType_Description ,

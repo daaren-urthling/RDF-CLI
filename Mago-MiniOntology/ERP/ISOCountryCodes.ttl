@@ -23,6 +23,8 @@ isocountrycodes:ISOCountryCodes a mago:Document ;
 
 isocountrycodes:ISOCountryCodes_ISOCountryCodes a mago:DBTMaster ;
     mago:namespace "ERP.Company.Documents.ISOCountryCodes.ISOCountryCodes" ;
+    mago:title "ISO Country Code" ;
+    mago:description "Defines ISO country codes, including country description and associated currency." ; 
     mago:hasField
        isocountrycodes:ISOCountryCodes_ISOCountryCode ,
        isocountrycodes:ISOCountryCodes_Description ,
