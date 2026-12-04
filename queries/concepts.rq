@@ -1,0 +1,25 @@
+# Query SPARQL per estrarre ciò che va nei "concepts"
+
+SELECT ?qname ?columnName ?fieldDescription
+       ?dbt ?dbtTitle ?dbtDescription
+WHERE {
+
+    ?qname a mago:Field ;
+           mago:isFieldOf ?dbt .
+
+    OPTIONAL {
+        ?qname mago:columnName ?columnName
+    }
+
+    OPTIONAL {
+        ?qname mago:description ?fieldDescription
+    }
+
+    OPTIONAL {
+        ?dbt mago:title ?dbtTitle
+    }
+
+    OPTIONAL {
+        ?dbt mago:description ?dbtDescription
+    }
+}

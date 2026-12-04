@@ -7,14 +7,14 @@ from owlrl import DeductiveClosure, OWLRL_Semantics
 import json
 
 from ontology_checker import OntologyChecker
+from embeddings import Embeddings
 
 EXCLUDED_TTL_FILES = {
     "_RDFStudioGlobalSubjects.ttl",
 }
 
-ONTOLOGY_BASE = "https://www.microarea.it/ontology/"
-
 OUTPUT_FORMAT = "table"  # "table" | "json"
+
 
 def get_ontology_files(folder: Path):
     return [
@@ -151,6 +151,81 @@ def print_prefixes(graph: Graph):
 
     print()
 
+def create_embeddings(embeddings: Embeddings) -> None:
+    try:
+        embeddings_path, concepts_path = (
+            embeddings.create_and_save(
+                batch_size=16,
+            )
+        )
+
+        print()
+        print("Indice semantico generato correttamente.")
+        print(f"Modello: {embeddings.model_name}")
+        print(f"Device: {embeddings.device}")
+        print(f"Concetti: {len(embeddings.concepts)}")
+        print(
+            "Dimensione embedding: "
+            f"{embeddings.embeddings.shape[1]}"
+        )
+        print(f"Embedding: {embeddings_path}")
+        print(f"Concetti: {concepts_path}")
+        print()
+
+    except Exception as error:
+        print(f"Errore nella generazione degli embedding: {error}")
+
+def handle_semantic_command(
+        embeddings: Embeddings,
+        query: str,
+        top_k: int = 5,
+    ) -> None:
+    try:
+        results = embeddings.semantic_search(
+            query=query,
+            top_k=top_k,
+        )
+
+        if not results:
+            print("Nessun risultato.")
+            return
+
+        print()
+
+        for position, result in enumerate(
+            results,
+            start=1,
+        ):
+            concept = result.concept
+            dbt = concept.get("dbt") or {}
+
+            print(
+                f"{position}. {result.score:.4f} "
+                f"{result.qname}"
+            )
+
+            if concept.get("name"):
+                print(f"   Field: {concept['name']}")
+
+            if concept.get("description"):
+                print(
+                    f"   Descrizione: "
+                    f"{concept['description']}"
+                )
+
+            if dbt.get("name"):
+                print(f"   DBT: {dbt['name']}")
+
+            print(
+                f"   Testo: "
+                f"{concept.get('embedding_text', '')}"
+            )
+
+            print()
+
+    except Exception as error:
+        print(f"Errore nella ricerca semantica: {error}")
+
 def print_help():
     """Print CLI help."""
 
@@ -163,6 +238,8 @@ def print_help():
     print("  /check                 Check ontology consistency")
     print("  /prefixes              Show known RDF prefixes")
     print("  /reload                Reload ontology from TTL files")    
+    print("  /embeddings            Generate embeddings for current ontology")    
+    print("  /semantic <text>       Do a semantic search for the given text, returning matches")    
     print("  /load <file.rq>        Load a query from file")
     print("  /last                  Reload the last executed query")
     print("  /output [table | json] Query output format (default: table)")
@@ -192,13 +269,29 @@ def main():
         type=Path,
         help="Folder containing the ontology .ttl files",
     )
+    parser.add_argument(
+        "cache_folder",
+        type=Path,
+        help="Folder containing the cached embedding models",
+    )
 
     args = parser.parse_args()
 
     if not args.folder.is_dir():
         parser.error(f"Folder does not exist: {args.folder}")
 
+    if not args.cache_folder.is_dir():
+        parser.error(f"Folder does not exist: {args.cache_folder}")
+
     source_graph, inferred_graph = load_ontology(args.folder)
+
+    embeddings = Embeddings(
+        graph=inferred_graph,
+        model_name="Qwen/Qwen3-Embedding-0.6B",
+        output_dir="./data",
+        index_name="mago_embeddings",
+        cache_folder=args.cache_folder,
+    )
 
     print_banner(args.folder, source_graph, inferred_graph)
 
@@ -294,6 +387,31 @@ def main():
                 print("Last query loaded. Type 'go' to execute.")
 
                 continue
+
+            # /embeddings
+            if command == "/embeddings":
+                create_embeddings(embeddings)
+                continue
+
+            # /semantic
+            if command == "/semantic":
+                if not command_args:
+                    print("Usage: /semantic <text>")
+                    continue
+
+                query = command_args[0].strip()
+
+                if not query:
+                    print("Usage: /semantic <text>")
+                    continue
+
+                handle_semantic_command(
+                    embeddings=embeddings,
+                    query=query,
+                    top_k=5,
+                )
+
+                continue            
 
             print(f"Unknown command: {command}")
             continue

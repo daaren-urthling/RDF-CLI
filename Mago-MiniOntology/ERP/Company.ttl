@@ -54,68 +54,68 @@ company:Company_CompanyId a mago:Field ;
 company:Company_TitleCode a mago:Field ;
     mago:columnName "TitleCode" ;
     mago:externalReference  titles:Titles ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_CompanyName a mago:Field ;
     mago:columnName "CompanyName" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_TaxIdNumber a mago:Field ;
     mago:columnName "TaxIdNumber" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_FiscalCode a mago:Field ;
     mago:columnName "FiscalCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_Address a mago:Field ;
     mago:columnName "Address" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_ZIPCode a mago:Field ;
     mago:columnName "ZIPCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_City a mago:Field ;
     mago:columnName "City" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_County a mago:Field ;
     mago:columnName "County" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_Country a mago:Field ;
     mago:columnName "Country" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_Telephone1 a mago:Field ;
     mago:columnName "Telephone1" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_Telephone2 a mago:Field ;
     mago:columnName "Telephone2" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_Telex a mago:Field ;
     mago:columnName "Telex" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_Fax a mago:Field ;
     mago:columnName "Fax" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_Internet a mago:Field ;
     mago:columnName "Internet" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_EMail a mago:Field ;
     mago:columnName "EMail" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_ISOCountryCode a mago:Field ;
     mago:columnName "ISOCountryCode" ;
     mago:externalReference  isocountrycodes:ISOCountryCodes ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_Branches a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.Company.Documents.Company.Branches" ;
@@ -146,7 +146,7 @@ company:Branches_CompanyId a mago:Field ;
 
 company:Branches_Branch a mago:Field ;
     mago:columnName "Branch" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Branches_BranchType a mago:Field ;
     mago:columnName "BranchType" ;
@@ -155,7 +155,7 @@ company:Branches_BranchType a mago:Field ;
 company:Branches_TitleCode a mago:Field ;
     mago:columnName "TitleCode" ;
     mago:externalReference  titles:Titles ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Branches_CompanyName a mago:Field ;
     mago:columnName "CompanyName" ;
@@ -163,51 +163,51 @@ company:Branches_CompanyName a mago:Field ;
 
 company:Branches_Address a mago:Field ;
     mago:columnName "Address" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Branches_ZIPCode a mago:Field ;
     mago:columnName "ZIPCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Branches_City a mago:Field ;
     mago:columnName "City" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Branches_County a mago:Field ;
     mago:columnName "County" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Branches_Country a mago:Field ;
     mago:columnName "Country" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Branches_Telephone1 a mago:Field ;
     mago:columnName "Telephone1" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Branches_Telephone2 a mago:Field ;
     mago:columnName "Telephone2" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Branches_Telex a mago:Field ;
     mago:columnName "Telex" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Branches_Fax a mago:Field ;
     mago:columnName "Fax" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Branches_Internet a mago:Field ;
     mago:columnName "Internet" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Branches_EMail a mago:Field ;
     mago:columnName "EMail" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Branches_TaxIdNumber a mago:Field ;
     mago:columnName "TaxIdNumber" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:Company_People a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.Company.Documents.Company.People" ;
@@ -246,71 +246,71 @@ company:People_Person a mago:Field ;
 company:People_TitleCode a mago:Field ;
     mago:columnName "TitleCode" ;
     mago:externalReference  titles:Titles ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_Name a mago:Field ;
     mago:columnName "Name" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_LastName a mago:Field ;
     mago:columnName "LastName" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_DateOfBirth a mago:Field ;
     mago:columnName "DateOfBirth" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_Gender a mago:Field ;
     mago:columnName "Gender" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_CityOfBirth a mago:Field ;
     mago:columnName "CityOfBirth" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_CountyOfBirth a mago:Field ;
     mago:columnName "CountyOfBirth" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_DomicileCity a mago:Field ;
     mago:columnName "DomicileCity" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_DomicileCounty a mago:Field ;
     mago:columnName "DomicileCounty" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_DomicileAddress a mago:Field ;
     mago:columnName "DomicileAddress" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_DomicileZip a mago:Field ;
     mago:columnName "DomicileZip" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_DomicileFC a mago:Field ;
     mago:columnName "DomicileFC" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_Telephone1 a mago:Field ;
     mago:columnName "Telephone1" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_Telephone2 a mago:Field ;
     mago:columnName "Telephone2" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_Fax a mago:Field ;
     mago:columnName "Fax" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_EMail a mago:Field ;
     mago:columnName "EMail" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_ISOCountryCodeOfBirth a mago:Field ;
     mago:columnName "ISOCountryCodeOfBirth" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 company:People_DomicileISOCountryCode a mago:Field ;
     mago:columnName "DomicileISOCountryCode" ;

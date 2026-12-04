@@ -61,24 +61,24 @@ prospectivesuppliers:ProspectiveSuppliers_DBTProspectiveSuppliers a mago:DBTMast
 
 prospectivesuppliers:ProspectiveSuppliers_ProspectiveSupplier a mago:Field ;
     mago:columnName "ProspectiveSupplier" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_CompanyName a mago:Field ;
     mago:columnName "CompanyName" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_ISOCountryCode a mago:Field ;
     mago:columnName "ISOCountryCode" ;
     mago:externalReference  isocountrycodes:ISOCountryCodes ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_TaxIdNumber a mago:Field ;
     mago:columnName "TaxIdNumber" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_FiscalCode a mago:Field ;
     mago:columnName "FiscalCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_ProspSuppKind a mago:Field ;
     mago:columnName "ProspSuppKind" ;
@@ -86,69 +86,69 @@ prospectivesuppliers:ProspectiveSuppliers_ProspSuppKind a mago:Field ;
 
 prospectivesuppliers:ProspectiveSuppliers_Address a mago:Field ;
     mago:columnName "Address" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_ZIPCode a mago:Field ;
     mago:columnName "ZIPCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_City a mago:Field ;
     mago:columnName "City" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_County a mago:Field ;
     mago:columnName "County" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_Country a mago:Field ;
     mago:columnName "Country" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_Telephone1 a mago:Field ;
     mago:columnName "Telephone1" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_Telephone2 a mago:Field ;
     mago:columnName "Telephone2" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_Telex a mago:Field ;
     mago:columnName "Telex" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_Fax a mago:Field ;
     mago:columnName "Fax" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_Internet a mago:Field ;
     mago:columnName "Internet" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_EMail a mago:Field ;
     mago:columnName "EMail" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_ContactPerson a mago:Field ;
     mago:columnName "ContactPerson" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_TitleCode a mago:Field ;
     mago:columnName "TitleCode" ;
     mago:externalReference  titles:Titles ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_NaturalPerson a mago:Field ;
     mago:columnName "NaturalPerson" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_Currency a mago:Field ;
     mago:columnName "Currency" ;
     mago:externalReference  currencies:Currencies ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_Notes a mago:Field ;
     mago:columnName "Notes" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_DiscountFormula a mago:Field ;
     mago:columnName "DiscountFormula" ;
@@ -157,7 +157,7 @@ prospectivesuppliers:ProspectiveSuppliers_DiscountFormula a mago:Field ;
 prospectivesuppliers:ProspectiveSuppliers_Category a mago:Field ;
     mago:columnName "Category" ;
     mago:externalReference  supplierscategories:SuppliersCategories ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_ContactOrigin a mago:Field ;
     mago:columnName "ContactOrigin" ;
@@ -229,7 +229,7 @@ prospectivesuppliers:People_WorkingPosition a mago:Field ;
 
 prospectivesuppliers:People_Notes a mago:Field ;
     mago:columnName "Notes" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:People_LastName a mago:Field ;
     mago:columnName "LastName" ;
@@ -237,7 +237,7 @@ prospectivesuppliers:People_LastName a mago:Field ;
 
 prospectivesuppliers:People_Branch a mago:Field ;
     mago:columnName "Branch" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_DBTBranches a mago:DBTSlaveBuffered ;
     mago:namespace "erp.contacts.documents.ProspectiveSuppliers.Branches" ;
@@ -270,76 +270,76 @@ prospectivesuppliers:Branches_ProspectiveSupplier a mago:Field ;
 
 prospectivesuppliers:Branches_Branch a mago:Field ;
     mago:columnName "Branch" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_CompanyName a mago:Field ;
     mago:columnName "CompanyName" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_Address a mago:Field ;
     mago:columnName "Address" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_ZIPCode a mago:Field ;
     mago:columnName "ZIPCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_City a mago:Field ;
     mago:columnName "City" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_County a mago:Field ;
     mago:columnName "County" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_Country a mago:Field ;
     mago:columnName "Country" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_ISOCountryCode a mago:Field ;
     mago:columnName "ISOCountryCode" ;
     mago:externalReference  isocountrycodes:ISOCountryCodes ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_TaxIdNumber a mago:Field ;
     mago:columnName "TaxIdNumber" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_FiscalCode a mago:Field ;
     mago:columnName "FiscalCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_Telephone1 a mago:Field ;
     mago:columnName "Telephone1" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_Telephone2 a mago:Field ;
     mago:columnName "Telephone2" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_Telex a mago:Field ;
     mago:columnName "Telex" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_Fax a mago:Field ;
     mago:columnName "Fax" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_ContactPerson a mago:Field ;
     mago:columnName "ContactPerson" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_Internet a mago:Field ;
     mago:columnName "Internet" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_EMail a mago:Field ;
     mago:columnName "EMail" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Branches_Notes a mago:Field ;
     mago:columnName "Notes" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:ProspectiveSuppliers_DBTNotes a mago:DBTSlaveBuffered ;
     mago:namespace "erp.contacts.documents.ProspectiveSuppliers.Notes" ;
@@ -352,11 +352,11 @@ prospectivesuppliers:ProspectiveSuppliers_DBTNotes a mago:DBTSlaveBuffered ;
 
 prospectivesuppliers:Notes_ProspectiveSupplier a mago:Field ;
     mago:columnName "ProspectiveSupplier" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Notes_Line a mago:Field ;
     mago:columnName "Line" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 prospectivesuppliers:Notes_Notes a mago:Field ;
     mago:columnName "Notes" ;

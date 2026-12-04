@@ -56,11 +56,11 @@ unitsofmeasure:UnitsOfMeasure_BarcodeSegment a mago:Field ;
 
 unitsofmeasure:UnitsOfMeasure_Disabled a mago:Field ;
     mago:columnName "Disabled" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 unitsofmeasure:UnitsOfMeasure_NoOfDecimals a mago:Field ;
     mago:columnName "NoOfDecimals" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 
 unitsofmeasure:UnitsOfMeasure_ComparableUoM a mago:DBTSlaveBuffered ;

@@ -34,25 +34,25 @@ counties:Counties_Counties a mago:DBTMaster ;
 
 counties:Counties_ISOCountryCode a mago:Field ;
     mago:columnName "ISOCountryCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 counties:Counties_County a mago:Field ;
     mago:columnName "County" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 counties:Counties_Description a mago:Field ;
     mago:columnName "Description" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 counties:Counties_Region a mago:Field ;
     mago:columnName "Region" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 counties:Counties_CountyNo a mago:Field ;
     mago:columnName "CountyNo" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 counties:Counties_Disabled a mago:Field ;
     mago:columnName "Disabled" ;
-    mago:description "N/A" .
+    mago:description "" .
 

@@ -41,15 +41,15 @@ currencies:Currencies_Currencies a mago:DBTMaster ;
 
 currencies:Currencies_Currency a mago:Field ;
     mago:columnName "Currency" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 currencies:Currencies_Description a mago:Field ;
     mago:columnName "Description" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 currencies:Currencies_InternationalCode a mago:Field ;
     mago:columnName "InternationalCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 currencies:Currencies_Symbol a mago:Field ;
     mago:columnName "Symbol" ;
@@ -65,11 +65,11 @@ currencies:Currencies_AmountRoundingType a mago:Field ;
 
 currencies:Currencies_Notes a mago:Field ;
     mago:columnName "Notes" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 currencies:Currencies_Disabled a mago:Field ;
     mago:columnName "Disabled" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 currencies:Currencies_TaxAmountRoundingDigit a mago:Field ;
     mago:columnName "TaxAmountRoundingDigit" ;
@@ -103,7 +103,7 @@ currencies:Currencies_Fixing a mago:DBTSlaveBuffered ;
 
 currencies:Fixing_Currency a mago:Field ;
     mago:columnName "Currency" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 currencies:Fixing_ReferredCurrency a mago:Field ;
     mago:columnName "ReferredCurrency" ;
@@ -127,5 +127,5 @@ currencies:Fixing_PurchaseFixing a mago:Field ;
 
 currencies:Fixing_Notes a mago:Field ;
     mago:columnName "Notes" ;
-    mago:description "N/A" .
+    mago:description "" .
 

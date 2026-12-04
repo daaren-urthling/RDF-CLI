@@ -37,17 +37,17 @@ customerscategories:CustomersCategories_Category a mago:Field ;
 
 customerscategories:CustomersCategories_Description a mago:Field ;
     mago:columnName "Description" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 customerscategories:CustomersCategories_Notes a mago:Field ;
     mago:columnName "Notes" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 customerscategories:CustomersCategories_Pricelist a mago:Field ;
     mago:columnName "Pricelist" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 customerscategories:CustomersCategories_Disabled a mago:Field ;
     mago:columnName "Disabled" ;
-    mago:description "N/A" .
+    mago:description "" .
 

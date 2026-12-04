@@ -30,9 +30,9 @@ titles:Titles_Titles a mago:DBTMaster ;
 
 titles:Titles_TitleCode a mago:Field ;
     mago:columnName "TitleCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 titles:Titles_Description a mago:Field ;
     mago:columnName "Description" ;
-    mago:description "N/A" .
+    mago:description "" .
 

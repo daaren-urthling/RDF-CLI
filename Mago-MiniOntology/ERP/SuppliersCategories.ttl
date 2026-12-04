@@ -36,13 +36,13 @@ supplierscategories:SuppliersCategories_Category a mago:Field ;
 
 supplierscategories:SuppliersCategories_Description a mago:Field ;
     mago:columnName "Description" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 supplierscategories:SuppliersCategories_Notes a mago:Field ;
     mago:columnName "Notes" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 supplierscategories:SuppliersCategories_Disabled a mago:Field ;
     mago:columnName "Disabled" ;
-    mago:description "N/A" .
+    mago:description "" .
 

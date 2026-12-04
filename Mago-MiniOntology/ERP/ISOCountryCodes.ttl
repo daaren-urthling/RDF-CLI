@@ -32,14 +32,14 @@ isocountrycodes:ISOCountryCodes_ISOCountryCodes a mago:DBTMaster ;
 
 isocountrycodes:ISOCountryCodes_ISOCountryCode a mago:Field ;
     mago:columnName "ISOCountryCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 isocountrycodes:ISOCountryCodes_Description a mago:Field ;
     mago:columnName "Description" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 isocountrycodes:ISOCountryCodes_Currency a mago:Field ;
     mago:columnName "Currency" ;
     mago:externalReference  currencies:Currencies ;
-    mago:description "N/A" .
+    mago:description "" .
 

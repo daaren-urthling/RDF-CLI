@@ -71,24 +71,24 @@ suppliers:CustomersSuppliers_CustSuppType a mago:Field ;
 
 suppliers:CustomersSuppliers_CustSupp a mago:Field ;
     mago:columnName "CustSupp" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_CompanyName a mago:Field ;
     mago:columnName "CompanyName" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_ISOCountryCode a mago:Field ;
     mago:columnName "ISOCountryCode" ;
     mago:externalReference  isocountrycodes:ISOCountryCodes ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_TaxIdNumber a mago:Field ;
     mago:columnName "TaxIdNumber" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_FiscalCode a mago:Field ;
     mago:columnName "FiscalCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_CustSuppKind a mago:Field ;
     mago:columnName "CustSuppKind" ;
@@ -96,56 +96,56 @@ suppliers:CustomersSuppliers_CustSuppKind a mago:Field ;
 
 suppliers:CustomersSuppliers_Address a mago:Field ;
     mago:columnName "Address" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_ZIPCode a mago:Field ;
     mago:columnName "ZIPCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_City a mago:Field ;
     mago:columnName "City" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_County a mago:Field ;
     mago:columnName "County" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_Country a mago:Field ;
     mago:columnName "Country" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_Telephone1 a mago:Field ;
     mago:columnName "Telephone1" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_Telephone2 a mago:Field ;
     mago:columnName "Telephone2" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_Telex a mago:Field ;
     mago:columnName "Telex" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_Fax a mago:Field ;
     mago:columnName "Fax" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_Internet a mago:Field ;
     mago:columnName "Internet" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_EMail a mago:Field ;
     mago:columnName "EMail" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_ContactPerson a mago:Field ;
     mago:columnName "ContactPerson" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_TitleCode a mago:Field ;
     mago:columnName "TitleCode" ;
     mago:externalReference  titles:Titles ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_NaturalPerson a mago:Field ;
     mago:columnName "NaturalPerson" ;
@@ -170,7 +170,7 @@ suppliers:CustomersSuppliers_ShipToAddress a mago:Field ;
 
 suppliers:CustomersSuppliers_Notes a mago:Field ;
     mago:columnName "Notes" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:CustomersSuppliers_DiscountFormula a mago:Field ;
     mago:columnName "DiscountFormula" ;
@@ -183,7 +183,7 @@ suppliers:CustomersSuppliers_LinkedCustSupp a mago:Field ;
 
 suppliers:CustomersSuppliers_WorkingPosition a mago:Field ;
     mago:columnName "WorkingPosition" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:Suppliers_NaturalPerson a mago:DBTSlave ;
     mago:namespace "ERP.CustomersSuppliers.Documents.Suppliers.NaturalPerson" ;
@@ -206,19 +206,19 @@ suppliers:NaturalPerson_CustSuppType a mago:Field ;
 
 suppliers:NaturalPerson_CustSupp a mago:Field ;
     mago:columnName "CustSupp" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:NaturalPerson_Name a mago:Field ;
     mago:columnName "Name" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:NaturalPerson_LastName a mago:Field ;
     mago:columnName "LastName" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:NaturalPerson_DateOfBirth a mago:Field ;
     mago:columnName "DateOfBirth" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:NaturalPerson_Gender a mago:Field ;
     mago:columnName "Gender" ;
@@ -226,15 +226,15 @@ suppliers:NaturalPerson_Gender a mago:Field ;
 
 suppliers:NaturalPerson_CityOfBirth a mago:Field ;
     mago:columnName "CityOfBirth" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:NaturalPerson_CountyOfBirth a mago:Field ;
     mago:columnName "CountyOfBirth" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:NaturalPerson_Professional a mago:Field ;
     mago:columnName "Professional" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:Suppliers_Options a mago:DBTSlave ;
     mago:namespace "ERP.CustomersSuppliers.Documents.Suppliers.Options" ;
@@ -250,11 +250,11 @@ suppliers:Suppliers_Options a mago:DBTSlave ;
 
 suppliers:Options_CustSuppType a mago:Field ;
     mago:columnName "CustSuppType" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:Options_Supplier a mago:Field ;
     mago:columnName "Supplier" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:Options_Blocked a mago:Field ;
     mago:columnName "Blocked" ;
@@ -263,7 +263,7 @@ suppliers:Options_Blocked a mago:Field ;
 suppliers:Options_Category a mago:Field ;
     mago:columnName "Category" ;
     mago:externalReference  supplierscategories:SuppliersCategories ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:Options_SupplierClassification a mago:Field ;
     mago:columnName "SupplierClassification" ;
@@ -311,76 +311,76 @@ suppliers:OtherBranches_CustSupp a mago:Field ;
 
 suppliers:OtherBranches_Branch a mago:Field ;
     mago:columnName "Branch" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_CompanyName a mago:Field ;
     mago:columnName "CompanyName" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_Address a mago:Field ;
     mago:columnName "Address" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_ZIPCode a mago:Field ;
     mago:columnName "ZIPCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_City a mago:Field ;
     mago:columnName "City" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_County a mago:Field ;
     mago:columnName "County" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_Country a mago:Field ;
     mago:columnName "Country" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_ISOCountryCode a mago:Field ;
     mago:columnName "ISOCountryCode" ;
     mago:externalReference  isocountrycodes:ISOCountryCodes ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_TaxIdNumber a mago:Field ;
     mago:columnName "TaxIdNumber" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_FiscalCode a mago:Field ;
     mago:columnName "FiscalCode" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_Telephone1 a mago:Field ;
     mago:columnName "Telephone1" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_Telephone2 a mago:Field ;
     mago:columnName "Telephone2" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_Telex a mago:Field ;
     mago:columnName "Telex" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_Fax a mago:Field ;
     mago:columnName "Fax" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_ContactPerson a mago:Field ;
     mago:columnName "ContactPerson" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_Internet a mago:Field ;
     mago:columnName "Internet" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_EMail a mago:Field ;
     mago:columnName "EMail" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:OtherBranches_Notes a mago:Field ;
     mago:columnName "Notes" ;
-    mago:description "N/A" .
+    mago:description "" .
 
 suppliers:Suppliers_People a mago:DBTSlaveBuffered ;
     mago:namespace "ERP.CustomersSuppliers.Documents.Suppliers.People" ;
@@ -462,4 +462,4 @@ suppliers:People_LegalRepresentative a mago:Field ;
 
 suppliers:People_Branch a mago:Field ;
     mago:columnName "Branch" ;
-    mago:description "N/A" .
+    mago:description "" .

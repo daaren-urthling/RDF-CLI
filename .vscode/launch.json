@@ -10,7 +10,7 @@
             "request": "launch",
             "program": "${file}",
             "console": "integratedTerminal",
-            "args": [".\\Mago-MiniOntology"]
+            "args": [".\\Mago-MiniOntology", "C:\\Users\\andre\\working\\AI\\embedding-models"]
         }
     ]
 }
